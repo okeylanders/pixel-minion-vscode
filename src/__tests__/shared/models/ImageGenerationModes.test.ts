@@ -41,7 +41,6 @@ describe('conversational routes', () => {
       'google/gemini-3.1-flash-lite-image',
       'google/gemini-nano-banana-2.1',
       'google/gemini-nano-banana-3',
-      'openai/gpt-5-image',
       'openai/gpt-5.4-image-2',
     ]);
     for (const model of conversational) {
@@ -125,7 +124,7 @@ describe('Single Shot capabilities', () => {
     expect(OPENROUTER_IMAGE_MODELS.every(model => imageRouteCapabilities(model.id, 'edit'))).toBe(true);
     expect(imageRouteCapabilities('google/gemini-3.1-flash-image', 'conversation')?.supportedResolutions).toEqual(['1K', '2K', '4K']);
     expect(imageRouteCapabilities('google/gemini-3.1-flash-image', 'edit')?.supportedResolutions).toContain('512');
-    expect(imageRouteCapabilities('openai/gpt-5-image', 'conversation')?.supportedResolutions).toEqual([]);
+    expect(imageRouteCapabilities('openai/gpt-5.4-image-2', 'conversation')?.supportedResolutions).toEqual([]);
   });
 
   it('exposes audited reference and size controls for the Image API rows', () => {
@@ -143,7 +142,7 @@ describe('Single Shot capabilities', () => {
     });
     expect(imageRouteCapabilities('sourceful/riverflow-v2.6-pro', 'edit')?.maxRequestBytes).toBe(4.5 * 1024 * 1024);
     expect(imageRouteCapabilities('google/gemini-3-pro-image', 'conversation')?.maxRequestBytes).toBeUndefined();
-    expect(imageRouteCapabilities('openai/gpt-5-image', 'edit')?.supportedAspectRatios).toEqual(['1:1', '2:3', '3:2', 'auto']);
+    expect(imageRouteCapabilities('krea/k3-edit', 'edit')?.supportedAspectRatios).toEqual(['1:1', '2:3', '3:2', '4:3', '4:5', '9:16', '16:9']);
     expect(imageRouteCapabilities('black-forest-labs/flux-3-1-image', 'edit')?.supportedResolutions)
       .toEqual(['1K', '1.5K', '2K', '2.5K', '3.5K', '4K']);
   });

@@ -78,7 +78,7 @@ it('replays the full signed conversation, including original references and SVG 
 it('keeps GPT-5 conversational and Single Shot semantics distinct for the same model', async () => {
   const { create } = harness();
   const orchestrator = create();
-  const first = await orchestrator.generateImage('Keep the knight blue', { mode: 'conversation', model: 'openai/gpt-5-image', aspectRatio: '1:1' });
+  const first = await orchestrator.generateImage('Keep the knight blue', { mode: 'conversation', model: 'openai/gpt-5.4-image-2', aspectRatio: '1:1' });
   await orchestrator.continueConversation(first.conversationId, 'Add a tree', { mode: 'conversation', turnCount: 1 });
   expect(mockFetch.mock.calls[1][0]).toMatch(/\/chat\/completions$/);
   expect(body(1).messages).toHaveLength(3);
@@ -86,7 +86,7 @@ it('keeps GPT-5 conversational and Single Shot semantics distinct for the same m
   expect(body(1).image_config).toEqual({ aspect_ratio: '1:1' });
 
   imagesApi();
-  const edit = await orchestrator.generateImage('Keep the knight blue', { mode: 'edit', model: 'openai/gpt-5-image', aspectRatio: '1:1' });
+  const edit = await orchestrator.generateImage('Keep the knight blue', { mode: 'edit', model: 'openai/gpt-5.4-image-2', aspectRatio: '1:1' });
   await orchestrator.continueConversation(edit.conversationId, 'Add a tree', { mode: 'edit', turnCount: 1 });
   expect(mockFetch.mock.calls[3][0]).toMatch(/\/images$/);
   expect(body(3).prompt).toBe('Add a tree');
@@ -147,7 +147,7 @@ it('rejects unsupported routes, ratios, resolutions and thread-setting changes b
   const orchestrator = harness().create();
   await expect(orchestrator.generateImage('A tree', { ...options, model: 'openai/gpt-image-2.5-flare' })).rejects.toThrow('Conversation route');
   await expect(orchestrator.generateImage('A tree', { ...options, aspectRatio: 'auto' })).rejects.toThrow('Aspect ratio');
-  await expect(orchestrator.generateImage('A tree', { ...options, model: 'openai/gpt-5-image', aspectRatio: '1:1' })).rejects.toThrow('Resolution');
+  await expect(orchestrator.generateImage('A tree', { ...options, model: 'openai/gpt-5.4-image-2', aspectRatio: '1:1' })).rejects.toThrow('Resolution');
   await expect(orchestrator.generateImage('A tree', { mode: 'edit', model: 'krea/k3-edit', aspectRatio: '1:1' })).rejects.toThrow('reference images');
   await expect(orchestrator.generateImage('A tree', { mode: 'edit', model: 'recraft/recraft-v4.1-flash', aspectRatio: '1:1', referenceImages: [image] })).rejects.toThrow('reference images');
   expect(mockFetch).not.toHaveBeenCalled();

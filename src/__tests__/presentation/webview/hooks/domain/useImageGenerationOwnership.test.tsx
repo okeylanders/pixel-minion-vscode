@@ -106,7 +106,7 @@ describe('useImageGeneration request ownership', () => {
   it('refines with the thread settings and no draft attachments', () => {
     const { result } = renderHook(() => useImageGeneration(existing));
     act(() => {
-      result.current.setModel('openai/gpt-5-image');
+      result.current.setModel('openai/gpt-5.4-image-2');
       result.current.setAspectRatio('1:1');
       result.current.addReferenceImage('data:image/png;base64,REVG');
       result.current.addReferenceImage('data:image/svg+xml;base64,PHN2Zy8+', svg);
@@ -130,7 +130,7 @@ describe('useImageGeneration request ownership', () => {
     const legacy: Partial<ImageGenerationPersistence> = { ...existing };
     delete legacy.threadSettings;
     const { result } = renderHook(() => useImageGeneration(legacy));
-    act(() => result.current.setModel('openai/gpt-5-image'));
+    act(() => result.current.setModel('openai/gpt-5.4-image-2'));
     act(() => result.current.continueChat('Add a tree'));
 
     // No host transcript exists for it, so it can only continue as Single Shot.

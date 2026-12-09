@@ -45,7 +45,7 @@
 >
 > **SVG** — Gemini 4 Carbon, ranked first for SVG on Design Arena, joins the recommended code models.
 >
-> **Retired models** — Models OpenRouter no longer serves (GPT Image 1 / 1 Mini, GPT-5 Image Mini, MAI-Image 2.5 / 2.5 Pro) are removed, and a saved selection moves to its successor.
+> **Retired models** — Models OpenRouter no longer serves (GPT Image 1 / 1 Mini, GPT-5 Image Mini, MAI-Image 2.5 / 2.5 Pro) and GPT-5 Image, which retires on December 11, are removed, and a saved selection moves to its successor.
 >
 > **📋 Full Changelog** - See [CHANGELOG.md](CHANGELOG.md) for complete release notes.
 
@@ -159,7 +159,7 @@ Generate images from text prompts or refine existing images with AI.
 |-------|-------------|
 | **Nano Banana 3 / 2 / 2.1 / Pro** | Google's image models, with Conversation support; Nano Banana 2 is the default and Nano Banana 3 is recommended |
 | **GPT Image 2 / 2.5 / 2.6** | OpenAI image generation through Single Shot |
-| **GPT-5 image models** | Conversation support; the browser shows retirement notices where applicable |
+| **GPT-5.4 Image 2** | Conversation support (the only GPT model with it) |
 | **FLUX 3.1 / FLUX.3 / FLUX.3 Klein** | Black Forest Labs image models |
 | **Qwen Image 3 / 3 Pro / 2.1 Turbo** | Qwen image generation |
 | **Krea K3 Edit / Recraft Styles** | Models that require reference images |

@@ -13,8 +13,8 @@
  *   - The conversational set follows the keyed 2026-11-07 probe, re-checked
  *     2026-11-12 and 2026-12-09 (provider-contracts/openrouter-image-chat-routes-2026-12-09.json):
  *     Frame's six Gemini aliases plus Nano Banana 2.1 and Nano Banana 3, and
- *     the two GPT-5 image wrappers OpenRouter still serves (GPT-5 Image Mini
- *     was delisted before 2026-12-09). Meta Muse has no Conversation route:
+ *     GPT-5.4 Image 2 (GPT-5 Image Mini was delisted before 2026-12-09, and
+ *     GPT-5 Image, which expires 2026-12-11, was retired early). Meta Muse has no Conversation route:
  *     OpenRouter rejects it on `/chat/completions`. Since 2026-12-09 it has an
  *     Image API endpoint, so it is a Single Shot catalog row.
  *   - Conversation also carries the model's audited reference-image bounds
@@ -56,7 +56,7 @@ const GEMINI_CHAT_MODELS = new Set([
   'google/gemini-3.1-flash-image-preview', 'google/gemini-3-pro-image-preview',
 ]);
 const GPT_CHAT_MODELS = new Set([
-  'openai/gpt-5.4-image-2', 'openai/gpt-5-image',
+  'openai/gpt-5.4-image-2',
 ]);
 
 export function imageRouteCapabilities(modelId: string, mode: ImageGenerationMode): ImageRouteCapabilities | undefined {

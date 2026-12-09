@@ -89,7 +89,7 @@ describe('ImageConversationManager', () => {
   });
   it('stores its own copy of the assistant message, isolated from the provider result', () => {
     const manager = new ImageConversationManager(logger as unknown as LoggingService);
-    const conversation = manager.create('openai/gpt-5-image', '1:1');
+    const conversation = manager.create('openai/gpt-5.4-image-2', '1:1');
     const assistantMessage = {
       role: 'assistant' as const,
       content: [{ type: 'text' as const, text: 'Here is your image' }],

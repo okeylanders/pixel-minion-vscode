@@ -213,7 +213,7 @@ describe('modes and Earlier threads', () => {
 describe('thread-owned settings', () => {
   it('continues with immutable thread settings despite changing the controls for a new generation', () => {
     const { result } = renderHook(() => useImageGeneration(existing));
-    act(() => { result.current.setModel('openai/gpt-5-image'); result.current.setAspectRatio('3:2'); result.current.setResolution('auto'); });
+    act(() => { result.current.setModel('openai/gpt-5.4-image-2'); result.current.setAspectRatio('3:2'); result.current.setResolution('auto'); });
     act(() => result.current.continueChat('Add a tree'));
     expect(posted().payload).toMatchObject({ ...settings, prompt: 'Add a tree', conversationId: 'img-existing' });
     expect(posted().payload).not.toHaveProperty('referenceImages');
@@ -484,10 +484,10 @@ describe('the Image tab', () => {
     const conversational = OPENROUTER_IMAGE_MODELS.filter(entry => imageRouteCapabilities(entry.id, 'conversation'));
     fireEvent.click(screen.getByRole('button', { name: /Current model:/ }));
     const browser = screen.getByRole('dialog', { name: /browser/ });
-    expect(conversational).toHaveLength(10);
+    expect(conversational).toHaveLength(9);
     expect(browser.querySelectorAll('.model-browser-card')).toHaveLength(conversational.length);
     expect(within(browser).queryByRole('button', { name: 'Recraft V4.1' })).toBeNull();
-    expect(within(browser).getByRole('button', { name: 'GPT-5 Image' })).toBeTruthy();
+    expect(within(browser).getByRole('button', { name: 'GPT-5.4 Image 2' })).toBeTruthy();
     fireEvent.click(within(browser).getByRole('button', { name: 'Close' }));
     fireEvent.click(screen.getByRole('button', { name: 'Single Shot' }));
     fireEvent.click(screen.getByRole('button', { name: /Current model:/ }));

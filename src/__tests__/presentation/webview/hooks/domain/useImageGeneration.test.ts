@@ -118,10 +118,10 @@ describe('calculateBase64Size', () => {
 // Pixel requires the mode, so every case names the route it checks.
 describe('model capability normalization', () => {
   it('resets an unsupported aspect ratio to the route’s first ratio', () => {
-    expect(normalizeAspectRatioForModel('openai/gpt-5-image', '16:9', 'edit')).toBe('1:1');
+    expect(normalizeAspectRatioForModel('openai/gpt-5.4-image-2', '2:1', 'edit')).toBe('1:1');
     expect(normalizeAspectRatioForModel('recraft/recraft-v4.1', '21:9', 'edit')).toBe('1:1');
     // The chat route lists the same ratios as the model's Image API record.
-    expect(normalizeAspectRatioForModel('openai/gpt-5-image', '16:9', 'conversation')).toBe('1:1');
+    expect(normalizeAspectRatioForModel('openai/gpt-5.4-image-2', '2:1', 'conversation')).toBe('1:1');
   });
 
   it('keeps a supported extended aspect ratio', () => {

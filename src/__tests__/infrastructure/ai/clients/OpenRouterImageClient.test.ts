@@ -299,20 +299,20 @@ describe('Conversation: chat/completions', () => {
 
   it('sends no image_size for a GPT-5 wrapper (no chat size tiers) and rejects an unlisted tier', async () => {
     mockFetch.mockResolvedValue(chatResponse());
-    await client().generateImages({ mode: 'conversation', model: 'openai/gpt-5-image', aspectRatio: '3:2', messages: transcript });
+    await client().generateImages({ mode: 'conversation', model: 'openai/gpt-5.4-image-2', aspectRatio: '3:2', messages: transcript });
     expect(body().image_config).toEqual({ aspect_ratio: '3:2' });
     await expect(client().generateImages({
-      mode: 'conversation', model: 'openai/gpt-5-image', aspectRatio: '1:1', resolution: '2K', messages: transcript,
+      mode: 'conversation', model: 'openai/gpt-5.4-image-2', aspectRatio: '1:1', resolution: '2K', messages: transcript,
     })).rejects.toThrow('Resolution is not supported');
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 
   it('omits aspect_ratio for Auto on chat (the GPT-5 wrappers list Auto), as /images does', async () => {
     mockFetch.mockResolvedValue(chatResponse());
-    await client().generateImages({ mode: 'conversation', model: 'openai/gpt-5-image', aspectRatio: 'auto', messages: transcript });
+    await client().generateImages({ mode: 'conversation', model: 'openai/gpt-5.4-image-2', aspectRatio: 'auto', messages: transcript });
     expect(body()).not.toHaveProperty('image_config');
     // A listed ratio is still sent.
-    await client().generateImages({ mode: 'conversation', model: 'openai/gpt-5-image', aspectRatio: '2:3', messages: transcript });
+    await client().generateImages({ mode: 'conversation', model: 'openai/gpt-5.4-image-2', aspectRatio: '2:3', messages: transcript });
     expect(body(1).image_config).toEqual({ aspect_ratio: '2:3' });
   });
 

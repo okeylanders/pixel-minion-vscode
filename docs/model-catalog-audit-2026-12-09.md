@@ -12,7 +12,7 @@ All figures come from public OpenRouter feeds read on 2026-12-09, plus the zero-
 |---|---|---|---|
 | U1 | 🔴 | **Five catalog ids are delisted.** `openai/gpt-image-1`, `openai/gpt-image-1-mini` and `openai/gpt-5-image-mini` answer "no longer available on OpenRouter: no provider serves this model anymore". `microsoft/mai-image-2.5` and `-2.5-pro` answer "deprecated by Microsoft on Nov 27, 2026. Use microsoft/mai-image-2.6 (GA) or microsoft/mai-image-2.7 (public preview)". All five have 0 endpoints and are gone from `/images/models`. v1.5.0 users who picked one get a provider 404. | Removed from the catalog; added to `RETIRED_MODELS`, so saved settings migrate on read (§1c). |
 | U2 | 🔴 | **GPT-5 Image Mini was in the Conversation set.** Since it was delisted, the GPT conversational set is down to GPT-5 Image and GPT-5.4 Image 2. | Removed from `GPT_CHAT_MODELS`. A restored Conversation thread on it can no longer continue; the host refuses it, as for any id that isn't verified. |
-| U3 | 🟠 | **GPT-5 Image expires on 2026-12-11** (`expiration_date` in the chat feed, already shown as a "retiring" badge). After that date it will probably be delisted like GPT-5 Image Mini, leaving GPT-5.4 Image 2 as the only GPT Conversation model. | **Kept** for now: it still serves requests, and `RETIRED_MODELS` is for ids that can't. **Follow-up:** v1.6.0 ships 2026-12-09, before the expiry. After 2026-12-11, re-probe it and move it to `RETIRED_MODELS` → `openai/gpt-5.4-image-2`. |
+| U3 | 🟠 | **GPT-5 Image expires on 2026-12-11** (`expiration_date` in the chat feed, already shown as a "retiring" badge). After that date it will probably be delisted like GPT-5 Image Mini, leaving GPT-5.4 Image 2 as the only GPT Conversation model. | **Retired early** on request: it still served (1 endpoint, chat-routable) when v1.6.0 shipped, so it went into `RETIRED_MODELS` with a new `'expiring'` reason → `openai/gpt-5.4-image-2`. GPT-5.4 Image 2 is now the only GPT Conversation model. |
 | U4 | 🟠 | **Gemini 4 Argon's standard price doubled**: $2/$10 → **$4/$20** per 1M on both standard endpoints (google-ai-studio and vertex/global). Flex is now $2/$10. The picker understated Argon's cost by half. | Price fixed. The narrative's "lower output rate than Gemini 3.1 Pro" claim is no longer true and was dropped. |
 
 ---
@@ -60,10 +60,11 @@ New `AspectRatio` values: `1:3 3:1 5:2 2.35:1`. New `ImageResolution` tiers: `2.
 | `openai/gpt-image-1` | `openai/gpt-image-2` | Direct successor |
 | `openai/gpt-image-1-mini` | `openai/gpt-image-2.6-flare` | No Mini tier remains; Flare is OpenAI's speed tier. **Costs more** ($8/$30 vs $2.5/$8 per 1M). |
 | `openai/gpt-5-image-mini` | `openai/gpt-5.4-image-2` | Keeps Conversation; cheaper per token than GPT-5 Image, which retires on 12-11 |
+| `openai/gpt-5-image` (reason `expiring`) | `openai/gpt-5.4-image-2` | Retired two days before its 12-11 expiry (U3); keeps Conversation |
 | `microsoft/mai-image-2.5` | `microsoft/mai-image-2.6` | Microsoft's named GA replacement |
 | `microsoft/mai-image-2.5-pro` | `microsoft/mai-image-2.6` | Same |
 
-`SettingsHandler` already applies `RETIRED_MODELS` on read and clears the value when the replacement equals the scope's fallback. The live-contract replay (`openrouter-image-live-2026-11-12.json`, recorded on GPT Image 1 Mini and GPT-5 Image Mini) now replays the same wire shapes through GPT Image 2 and GPT-5 Image, with only `model` swapped.
+`SettingsHandler` already applies `RETIRED_MODELS` on read and clears the value when the replacement equals the scope's fallback. The live-contract replay (`openrouter-image-live-2026-11-12.json`, recorded on GPT Image 1 Mini and GPT-5 Image Mini) now replays the same wire shapes through GPT Image 2 and GPT-5.4 Image 2, with only `model` swapped.
 
 ### 1d. Considered, not added
 
@@ -127,7 +128,7 @@ Not ranked yet (too new): GPT-6.2 Astra/Sol, Claude Fable 5.2, Gemini 4 Neon, Ge
 |---|---|---|
 | O1 | Make Nano Banana 3 the default image model? It succeeds 2.1, costs half Nano Banana 2's output-token rate, and is in Conversation. It is also one day old and unmeasured. | One keyed 1K call for `usage.cost`, or wait for OpenRouter's benchmark median. |
 | O2 | What `quality` does FLUX 3.1 use when the request omits it (low or high is a 2× price difference)? | One keyed call, compared with `usage.cost`. |
-| O3 | Will GPT-5 Image be delisted on 12-11? (U3) | Re-probe on 12-12, before any release. |
+| O3 | Will GPT-5 Image be delisted on 12-11? (U3) | Moot: retired early in v1.6.0. |
 | O4 | Add Kimi K3.1 Pro with a pinned effort? | Owner call; needs a per-model `reasoning.effort` override, which the SVG client doesn't have today. |
 | O5 | Do Recraft V4.1 Vector's widened ratios work over chat? They'd lift the "1:1 only" label. | Roadmap P5b (vector over the Image API). |
 

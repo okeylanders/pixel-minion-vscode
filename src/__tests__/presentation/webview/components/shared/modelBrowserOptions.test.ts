@@ -63,7 +63,7 @@ describe('modelBrowserOptions', () => {
       expect(modelDefinitionToBrowserOption(imageModel('black-forest-labs/flux-3-image-klein')).costLabel).toBe('≈ $0.008 | image @ 768 · list rate');
     });
 
-    it.each(['openai/gpt-5.4-image-2', 'openai/gpt-5-image'])(
+    it.each(['openai/gpt-5.4-image-2'])(
       'excludes language-model overhead explicitly for %s', id => {
         expect(modelDefinitionToBrowserOption(imageModel(id)).costDescription)
           .toContain('Language-model and reasoning charges are also additional');
@@ -162,21 +162,7 @@ describe('modelBrowserOptions', () => {
     });
 
     it.each([
-      ['openai/gpt-5-image', 'December 11, 2026'],
-    ])('labels %s as retiring with a warn badge', (id, date) => {
-      const option = modelDefinitionToBrowserOption(imageModel(id));
-      const retiring = option.badges?.find(badge => badge.label.startsWith('retiring '));
-      expect(retiring?.tone).toBe('warn');
-      expect(retiring?.label).toMatch(/2026/);
-      expect(option.narrative).toContain(date);
-      // Only models with an announced expiration get the badge.
-      expect(modelDefinitionToBrowserOption(imageModel('openai/gpt-5.4-image-2')).badges)
-        .not.toContainEqual(expect.objectContaining({ tone: 'warn' }));
-    });
-
-    it.each([
       ['openai/gpt-5.4-image-2', '$8/$30 per 1M image tokens (input/output)'],
-      ['openai/gpt-5-image', '$10/$40 per 1M image tokens (input/output)'],
     ])('shows the input-image rate OpenRouter itemizes for %s', (id, rates) => {
       expect(modelDefinitionToBrowserOption(imageModel(id)).costDescription).toContain(rates);
     });

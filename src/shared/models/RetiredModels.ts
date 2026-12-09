@@ -1,5 +1,5 @@
 /**
- * Saved model ids that can no longer reach a request, and where each moves.
+ * Saved model ids that can no longer reach a request (or are about to stop), and where each moves.
  *
  * Pure static data next to the catalogs it points into. SettingsHandler
  * applies it on read and persists the replacement, so a stale
@@ -23,7 +23,13 @@
 /** Why a saved model id can no longer be used by Pixel Minion. */
 export type RetiredModelReason =
   /** OpenRouter no longer serves the model ("no provider serves this model anymore"). */
-  'delisted';
+  | 'delisted'
+  /**
+   * OpenRouter has announced an `expiration_date` that falls before or soon
+   * after a release ships, so the release retires it rather than ship a
+   * model that stops working in users' hands.
+   */
+  | 'expiring';
 
 export interface RetiredModel {
   replacement: string;
@@ -48,6 +54,9 @@ export const RETIRED_MODELS: Readonly<Record<string, RetiredModel>> = {
   'openai/gpt-5-image-mini': { replacement: 'openai/gpt-5.4-image-2', reason: 'delisted' },
   'microsoft/mai-image-2.5': { replacement: 'microsoft/mai-image-2.6', reason: 'delisted' },
   'microsoft/mai-image-2.5-pro': { replacement: 'microsoft/mai-image-2.6', reason: 'delisted' },
+  // Expiring: the chat feed's expiration_date is 2026-12-11, two days after v1.6.0. Same Conversation route,
+  // lower token rate ($8/$30 vs $10/$40 per 1M).
+  'openai/gpt-5-image': { replacement: 'openai/gpt-5.4-image-2', reason: 'expiring' },
 };
 
 /** Replacement id per retired id (derived from {@link RETIRED_MODELS}). */

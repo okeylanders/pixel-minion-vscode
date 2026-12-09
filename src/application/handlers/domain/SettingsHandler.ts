@@ -242,6 +242,7 @@ export class SettingsHandler {
 /** How the migration log explains each reason a model was retired. */
 const RETIRED_REASON_TEXT: Record<RetiredModelReason, string> = {
   delisted: 'is no longer available on OpenRouter',
+  expiring: 'is being retired by OpenRouter',
 };
 
 function replaceRetiredModel(model: string): string {

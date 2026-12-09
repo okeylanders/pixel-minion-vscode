@@ -162,6 +162,20 @@ describe('SettingsHandler', () => {
       );
     });
 
+    it('says an expiring model is being retired, not that it is gone', async () => {
+      mockConfig.update.mockResolvedValue(undefined);
+      savedScopes({ imageModel: { globalValue: 'openai/gpt-5-image' } });
+
+      await requestSettings();
+
+      expect(mockConfig.update.mock.calls).toEqual([
+        ['imageModel', 'openai/gpt-5.4-image-2', vscode.ConfigurationTarget.Global],
+      ]);
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        'Model openai/gpt-5-image is being retired by OpenRouter; switching imageModel to openai/gpt-5.4-image-2'
+      );
+    });
+
     it('leaves Image API models alone now that Pixel speaks the Image API', async () => {
       // These were migrated as `images-api-only` until roadmap P3.
       savedSettings({ imageModel: 'krea/krea-2-large' });

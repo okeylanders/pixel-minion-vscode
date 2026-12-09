@@ -24,6 +24,7 @@ For detailed technical documentation, see [docs/CHANGELOG-DETAILED.md](docs/CHAN
 ### Removed
 
 - GPT Image 1, GPT Image 1 Mini, GPT-5 Image Mini, MAI-Image 2.5 and MAI-Image 2.5 Pro, which OpenRouter no longer serves. A saved selection switches to GPT Image 2, GPT Image 2.6 Flare, GPT-5.4 Image 2 or MAI-Image 2.6.
+- GPT-5 Image, which OpenRouter retires on December 11, 2026. A saved selection switches to GPT-5.4 Image 2, now the only GPT model with Conversation support.
 
 ## [1.5.0] - 2026-11-20
 

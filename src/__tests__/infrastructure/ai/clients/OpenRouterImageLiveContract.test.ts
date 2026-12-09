@@ -38,7 +38,7 @@ const shape = (value: unknown): unknown => JSON.parse(JSON.stringify(value, (_ke
 
 /** Live stand-ins for the delisted models the qualification used. */
 const SINGLE_SHOT_MODEL = 'openai/gpt-image-2';
-const CONVERSATION_MODEL = 'openai/gpt-5-image';
+const CONVERSATION_MODEL = 'openai/gpt-5.4-image-2';
 const asModel = (request: Record<string, unknown>, model: string) => ({ ...request, model });
 
 const mockFetch = jest.fn();

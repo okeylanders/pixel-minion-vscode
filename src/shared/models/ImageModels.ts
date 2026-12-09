@@ -74,7 +74,6 @@ const ASPECT_RATIOS = {
   gemini25: ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'],
   openAiImage: ['1:1', '1:2', '2:1', '1:3', '3:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9', 'auto'],
   openAi54: ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9', 'auto'],
-  openAiClassic: ['1:1', '2:3', '3:2', 'auto'],
   mai: ['1:1', '2:3', '3:2', '3:4', '4:3', '9:16', '16:9', 'auto'],
   krea2: ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '9:16', '16:9', '2.35:1'],
   kreaEdit: ['1:1', '2:3', '3:2', '4:3', '4:5', '9:16', '16:9'],
@@ -121,10 +120,10 @@ export const OPENROUTER_IMAGE_MODELS: ImageModelDefinition[] = [
   { id: 'openai/gpt-image-2.5-sunburst', referenceImages: { min: 0, max: 16 }, supportsSeed: false, displayName: 'GPT Image 2.5 Sunburst', description: 'Precision-focused image generation and editing for detailed compositions and demanding creative instructions.', imagePricing: { unit: 'image-token', input: 8, output: 30, approxUsdPerImage: 0.053, approxNote: '@ 1K · high', approxBasis: '1024×1024, high quality; based on fal’s published example at matching token rates. Prompt and reference-image charges are additional; Auto quality may cost more.' }, supportedAspectRatios: ASPECT_RATIOS.openAiImage }, // ✓ Frame entry unchanged [endpoints]
   { id: 'openai/gpt-image-2.5-flare', referenceImages: { min: 0, max: 16 }, supportsSeed: false, displayName: 'GPT Image 2.5 Flare', description: 'Speed-focused image generation and editing for everyday creative work and frequent iteration.', imagePricing: { unit: 'image-token', input: 8, output: 30, approxUsdPerImage: 0.053, approxNote: '@ 1K · high', approxBasis: '1024×1024, high quality; based on fal’s published example at matching token rates. Prompt and reference-image charges are additional; Auto quality may cost more.' }, supportedAspectRatios: ASPECT_RATIOS.openAiImage }, // ✓ Frame entry unchanged [endpoints]
   { id: 'openai/gpt-image-2', supportsSeed: false, referenceImages: { min: 0, max: 16 }, displayName: '⭐ GPT Image 2', imagePricing: { unit: 'image-token', input: 8, output: 30, approxUsdPerImage: 0.211, approxNote: '@ 1K · high', approxBasis: '1024×1024, high quality; GPT Image 2 output-only reference. Prompt and reference-image charges are additional; Auto quality may differ.' }, supportedAspectRatios: ASPECT_RATIOS.openAiImage }, // ✓ out; ADDED input $8 [endpoints]
-  // GPT-5.x wrappers (Image API and chat): input-image rates from the endpoint records, $8 / $10 per 1M.
-  // GPT Image 1, GPT Image 1 Mini and GPT-5 Image Mini were delisted before 2026-12-09 (RETIRED_MODELS).
+  // GPT-5.4 Image 2 (Image API and chat): input-image rate $8/1M from the endpoint record.
+  // GPT Image 1, GPT Image 1 Mini and GPT-5 Image Mini were delisted before 2026-12-09; GPT-5 Image expires
+  // 2026-12-11 and was retired early (RETIRED_MODELS).
   { id: 'openai/gpt-5.4-image-2', supportsSeed: false, referenceImages: { min: 0, max: 16 }, displayName: 'GPT-5.4 Image 2', imagePricing: { unit: 'image-token', input: 8, output: 30, approxUsdPerImage: 0.211, approxNote: '@ 1K · high', approxBasis: '1024×1024, high quality; GPT Image 2 output-only reference. Prompt and reference-image charges are additional; Auto quality may differ. Language-model and reasoning charges are also additional.' }, supportedAspectRatios: ASPECT_RATIOS.openAi54 },
-  { id: 'openai/gpt-5-image', supportsSeed: false, referenceImages: { min: 0, max: 16 }, displayName: 'GPT-5 Image', imagePricing: { unit: 'image-token', input: 10, output: 40, approxUsdPerImage: 0.167, approxNote: '@ 1K · high', approxBasis: '1024×1024, high quality; GPT Image 1 output-only reference. Prompt and reference-image charges are additional; Auto quality may differ. Language-model and reasoning charges are also additional.' }, supportedAspectRatios: ASPECT_RATIOS.openAiClassic },
 
   // ── Microsoft MAI-Image (token-billed) ──────────────────────────────────
   // 2.6 rows verbatim from Frame; [endpoints] in-img $8 / out $38 and $2.5 / $19; [bench] $0.0392 / $0.0196 corroborate.

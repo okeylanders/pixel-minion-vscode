@@ -20,7 +20,7 @@ const balances = { scheduleRefresh: jest.fn(), addRefreshListener: jest.fn(() =>
 const image = 'data:image/png;base64,QUJD';
 const assistant = { role: 'assistant', content: [{ type: 'text', text: 'ok' }], images: [{ image_url: { url: image } }] };
 const chatOk = () => ({ ok: true, json: async () => ({ choices: [{ message: assistant }] }) });
-const thread = { mode: 'conversation', model: 'openai/gpt-5-image', aspectRatio: '1:1', resolution: 'auto' } as const;
+const thread = { mode: 'conversation', model: 'openai/gpt-5.4-image-2', aspectRatio: '1:1', resolution: 'auto' } as const;
 
 const mockFetch = jest.fn();
 let storage: ReturnType<typeof memoryGlobalStorage>;
