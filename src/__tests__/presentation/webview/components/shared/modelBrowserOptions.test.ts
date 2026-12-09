@@ -63,7 +63,7 @@ describe('modelBrowserOptions', () => {
       expect(modelDefinitionToBrowserOption(imageModel('black-forest-labs/flux-3-image-klein')).costLabel).toBe('≈ $0.008 | image @ 768 · list rate');
     });
 
-    it.each(['openai/gpt-5.4-image-2', 'openai/gpt-5-image', 'openai/gpt-5-image-mini'])(
+    it.each(['openai/gpt-5.4-image-2', 'openai/gpt-5-image'])(
       'excludes language-model overhead explicitly for %s', id => {
         expect(modelDefinitionToBrowserOption(imageModel(id)).costDescription)
           .toContain('Language-model and reasoning charges are also additional');
@@ -106,18 +106,6 @@ describe('modelBrowserOptions', () => {
       // flux.2-flex bills input per-megapixel too — dual-rate form.
       expect(modelDefinitionToBrowserOption(imageModel('black-forest-labs/flux.2-flex')).costDescription)
         .toContain('$0.06/$0.06 per megapixel (input/output)');
-    });
-
-    it.each([
-      ['microsoft/mai-image-2.5', '≈ $0.048 | image'],
-      ['microsoft/mai-image-2.5-pro', '≈ $0.111 | image'],
-    ])('makes the %s token-budget assumption visible', (id, label) => {
-      const option = modelDefinitionToBrowserOption(imageModel(id));
-      expect(option.costLabel).toBe(label);
-      expect(option.costDescription).toContain('$8/');
-      expect(option.costDescription).toContain('Assumes 1,024 image output tokens');
-      expect(option.costDescription).toContain('charges are additional');
-      expect(option.costLabel).not.toContain('1K');
     });
 
     it('omits the cost label and renders exactly the base badge set when unpriced', () => {
@@ -165,16 +153,15 @@ describe('modelBrowserOptions', () => {
       expect(svgModelToBrowserOption(svgModel(id)).releaseDate).toBe(date);
     });
 
-    it('recommends Nano Banana 2.1 with a measured, labelled per-image estimate', () => {
+    it('keeps Nano Banana 2.1’s measured, labelled per-image estimate (no longer starred: Nano Banana 3 succeeds it)', () => {
       const option = modelDefinitionToBrowserOption(imageModel('google/gemini-nano-banana-2.1'));
       expect(option.costLabel).toBe('≈ $0.036 | image @ 1K');
       expect(option.costDescription).toContain('$1.5/$30 per 1M image tokens (input/output)');
       expect(option.costDescription).toContain('OpenRouter benchmark median');
-      expect(option.badges).toContainEqual({ label: 'recommended', tone: 'accent' });
+      expect(option.badges).not.toContainEqual({ label: 'recommended', tone: 'accent' });
     });
 
     it.each([
-      ['openai/gpt-5-image-mini', 'December 1, 2026'],
       ['openai/gpt-5-image', 'December 11, 2026'],
     ])('labels %s as retiring with a warn badge', (id, date) => {
       const option = modelDefinitionToBrowserOption(imageModel(id));
@@ -190,7 +177,6 @@ describe('modelBrowserOptions', () => {
     it.each([
       ['openai/gpt-5.4-image-2', '$8/$30 per 1M image tokens (input/output)'],
       ['openai/gpt-5-image', '$10/$40 per 1M image tokens (input/output)'],
-      ['openai/gpt-5-image-mini', '$2.5/$8 per 1M image tokens (input/output)'],
     ])('shows the input-image rate OpenRouter itemizes for %s', (id, rates) => {
       expect(modelDefinitionToBrowserOption(imageModel(id)).costDescription).toContain(rates);
     });
@@ -228,6 +214,40 @@ describe('modelBrowserOptions', () => {
     });
   });
 
+  describe('2026-12-09 catalog refresh', () => {
+    it.each([
+      ['google/gemini-nano-banana-3', '2026-12-08'],
+      ['black-forest-labs/flux-3-1-image', '2026-12-03'],
+      ['microsoft/mai-image-2.7', '2026-11-17'],
+      ['recraft/recraft-v4.1-flash-v2', '2026-11-13'],
+      ['minimax/minimax-h3-image-highspeed', '2026-11-11'],
+      ['minimax/minimax-h3-image', '2026-11-10'],
+      ['meta/muse-image', '2026-08-26'],
+    ])('dates the new image model %s by its OpenRouter creation date', (id, date) => {
+      expect(modelDefinitionToBrowserOption(imageModel(id)).releaseDate).toBe(date);
+    });
+
+    it('recommends Nano Banana 3 at its native token rate, without inventing a per-image estimate', () => {
+      const option = modelDefinitionToBrowserOption(imageModel('google/gemini-nano-banana-3'));
+      expect(option.costLabel).not.toMatch(/≈/);
+      expect(option.costDescription).toContain('$1.5/$30 per 1M image tokens (input/output)');
+      expect(option.badges).toContainEqual({ label: 'recommended', tone: 'accent' });
+    });
+
+    it('prices FLUX 3.1 from its lowest listed tier and says so', () => {
+      const option = modelDefinitionToBrowserOption(imageModel('black-forest-labs/flux-3-1-image'));
+      expect(option.costLabel).toContain('$0.0075');
+      expect(option.costLabel).toContain('@ 1K · low quality');
+    });
+
+    it('dates and recommends Gemini 4 Carbon for SVG at its current standard rate', () => {
+      const option = svgModelToBrowserOption(svgModel('google/gemini-4-carbon'));
+      expect(option.releaseDate).toBe('2026-11-10');
+      expect(option.badges).toContainEqual({ label: 'recommended', tone: 'accent' });
+      expect(svgModel('google/gemini-4-argon')).toMatchObject({ textPricing: { inputPer1M: 4, outputPer1M: 20 } });
+    });
+  });
+
   describe('labels and groups', () => {
     it('normalizes recommended labels before displaying or deriving model families', () => {
       const option = modelDefinitionToBrowserOption(imageModel('google/gemini-3.1-flash-image'));
@@ -238,7 +258,8 @@ describe('modelBrowserOptions', () => {
     });
 
     it('derives families from the label after any "Vendor:" prefix', () => {
-      expect(modelDefinitionToBrowserOption(imageModel('microsoft/mai-image-2.5')).family).toBe('MAI-Image');
+      expect(modelDefinitionToBrowserOption(imageModel('microsoft/mai-image-2.6')).family).toBe('MAI-Image');
+      expect(modelDefinitionToBrowserOption(imageModel('minimax/minimax-h3-image')).family).toBe('MiniMax');
       expect(modelDefinitionToBrowserOption(imageModel('black-forest-labs/flux.2-max')).family).toBe('FLUX.2');
       expect(modelDefinitionToBrowserOption(imageModel('sourceful/riverflow-v2-pro')).family).toBe('Riverflow');
     });

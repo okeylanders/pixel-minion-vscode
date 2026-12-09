@@ -135,12 +135,12 @@
         "pixelMinion.imageModel": {
           "type": "string",
           "default": "google/gemini-3.1-flash-image",
-          "description": "Selected model for image generation (default: Nano Banana 2; Nano Banana 2.1 is a recommended lower-cost alternative)"
+          "description": "Selected model for image generation (default: Nano Banana 2; Nano Banana 3 is the recommended newer alternative at a lower output-token rate)"
         },
         "pixelMinion.svgModel": {
           "type": "string",
           "default": "recraft/recraft-v4.1-pro-vector",
-          "description": "Selected model for SVG generation (default: Recraft V4.1 Pro Vector for native vector output; for code-based SVG, Claude Opus 5.5, Claude Fable 5.2 or GPT-6.1 Sol are recommended)"
+          "description": "Selected model for SVG generation (default: Recraft V4.1 Pro Vector for native vector output; for code-based SVG, Gemini 4 Carbon, Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra or GPT-6.2 Sol are recommended)"
         }
       }
     }

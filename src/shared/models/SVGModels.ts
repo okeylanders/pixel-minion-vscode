@@ -23,8 +23,8 @@
 import type { SvgModelDefinition } from '../types/providers';
 import type { AspectRatio } from '../types/messages/imageGeneration';
 
-/** Aspect ratios the Recraft V4.1 vector endpoints advertise on the Image API. */
-const RECRAFT_VECTOR_ASPECT_RATIOS: readonly AspectRatio[] = ['1:1', '3:4', '4:3', '9:16', '16:9', 'auto'];
+/** Aspect ratios the Recraft V4.1 vector endpoints advertise on the Image API (2026-12-09; widened from 6). */
+const RECRAFT_VECTOR_ASPECT_RATIOS: readonly AspectRatio[] = ['1:1', '2:1', '1:2', '3:2', '2:3', '4:3', '3:4', '5:4', '4:5', '16:9', '9:16', 'auto'];
 
 export const OPENROUTER_SVG_MODELS: SvgModelDefinition[] = [
   // ── Native vector (Recraft, output_format 'svg'): $/SVG ─────────────────
@@ -42,7 +42,9 @@ export const OPENROUTER_SVG_MODELS: SvgModelDefinition[] = [
   // [chat endpoints]; reasoning comes from the chat feed. All accept image input.
   // ⭐ keeps the owner's slots on their successors: Opus 5 → Opus 5.5, Fable 5 → Fable 5.2,
   // GPT-5.6 Sol → GPT-6.1 Sol. Fable 5.2 is cheaper than 5.1 on the standard endpoint.
-  // Gemini 4 Argon is the strongest unstarred pick; no SVG-quality benchmark exists yet (audit O7).
+  // 2026-12-09 (audit docs/model-catalog-audit-2026-12-09.md): OpenRouter's feed now carries Design Arena's SVG
+  // leaderboard. Gemini 4 Carbon ranks first (Elo 1467), so it takes Google's ⭐; Argon is third, after GPT-6.1 Sol.
+  // GPT-6.2, Fable 5.2 and Gemini 4 Neon are too new to be ranked.
   // Replaced, still live (so saved picks keep working and show as Custom): claude-fable-5, claude-fable-5.1,
   // claude-opus-5, gpt-5.6-sol, gpt-5.6-sol-pro, gpt-5.4, gemini-3.1-pro-preview.
   { kind: 'code', id: 'anthropic/claude-opus-5.5', displayName: '⭐ Claude Opus 5.5 (code SVG) - Recommended', textPricing: { inputPer1M: 4, outputPer1M: 20 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEffort: 'high' } }, // 11 endpoints; fast tag $8/$40
@@ -54,8 +56,11 @@ export const OPENROUTER_SVG_MODELS: SvgModelDefinition[] = [
   { kind: 'code', id: 'openai/gpt-6.1-sol', displayName: 'GPT-6.1 Sol (code SVG)', textPricing: { inputPer1M: 2, outputPer1M: 10 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEnabled: true, defaultEffort: 'medium' } }, // 9 endpoints; flex $1/$5
   { kind: 'code', id: 'openai/gpt-6-astra', displayName: 'GPT-6 Astra (code SVG)', textPricing: { inputPer1M: 10, outputPer1M: 50 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEnabled: true, defaultEffort: 'medium' } }, // 8 endpoints
   { kind: 'code', id: 'openai/gpt-6.1-terra', displayName: 'GPT-6.1 Terra (code SVG)', textPricing: { inputPer1M: 1, outputPer1M: 5 }, acceptsImageInput: true, reasoning: { mandatory: false, defaultEnabled: true, defaultEffort: 'medium' } }, // 7 endpoints
+  // Carbon's google-ai-studio endpoint caps output at 32,768 tokens, the smallest cap of any curated code model;
+  // SVG_MAX_OUTPUT_TOKENS (32,000) must stay below it.
+  { kind: 'code', id: 'google/gemini-4-carbon', displayName: '⭐ Gemini 4 Carbon (code SVG) - Recommended', textPricing: { inputPer1M: 4, outputPer1M: 20 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEffort: 'medium' } }, // OpenRouter chat feed and endpoints, 2026-12-09; flex $2/$10
   { kind: 'code', id: 'google/gemini-4-neon', displayName: 'Gemini 4 Neon (code SVG)', textPricing: { inputPer1M: 3, outputPer1M: 15 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEffort: 'medium' } }, // OpenRouter chat feed and endpoints, 2026-11-19
-  { kind: 'code', id: 'google/gemini-4-argon', displayName: 'Gemini 4 Argon (code SVG)', textPricing: { inputPer1M: 2, outputPer1M: 10 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEffort: 'medium' } }, // 6 endpoints; flex $1/$5
+  { kind: 'code', id: 'google/gemini-4-argon', displayName: 'Gemini 4 Argon (code SVG)', textPricing: { inputPer1M: 4, outputPer1M: 20 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEffort: 'medium' } }, // standard $2/$10 → $4/$20 by 2026-12-09; flex $2/$10
   { kind: 'code', id: 'google/gemini-3.8-flash', displayName: 'Gemini 3.8 Flash (code SVG, budget)', textPricing: { inputPer1M: 0.75, outputPer1M: 3.75 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEnabled: true, defaultEffort: 'medium' } }, // AI Studio + vertex/global; vertex/us $0.825/$4.125
   { kind: 'code', id: 'x-ai/grok-4.7', displayName: 'Grok 4.7 (code SVG)', textPricing: { inputPer1M: 2, outputPer1M: 6 }, acceptsImageInput: true, reasoning: { mandatory: true, defaultEnabled: true, defaultEffort: 'high' } }, // 6 endpoints; priority $4/$12
 ];

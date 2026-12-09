@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Model catalog audit (2026-12-09)
+
+Source: [docs/model-catalog-audit-2026-12-09.md](model-catalog-audit-2026-12-09.md). Public OpenRouter feeds and the zero-spend chat routing probe only; no paid calls.
+
+- Fixtures: `openrouter-image-endpoints-2026-12-09.json` and `openrouter-image-chat-routes-2026-12-09.json` replace the 2026-11-12 pair. Both now record the delisted ids and OpenRouter's verbatim reason; a test keeps them out of the catalog.
+- `ImageModels.ts`: adds Nano Banana 3 (⭐, Conversation via `GEMINI_CHAT_MODELS`), FLUX 3.1 Image, MAI-Image 2.7, Recraft V4.1 Flash V2, Meta Muse Image (first Image API endpoint; still chat-blocked) and MiniMax H3 Image / Highspeed. Removes GPT Image 1, GPT Image 1 Mini, GPT-5 Image Mini (also out of `GPT_CHAT_MODELS`), MAI-Image 2.5 and 2.5 Pro. Widens aspect ratios, references and tiers on 23 rows to match the endpoint records. No surviving row changed price.
+- `RetiredModels.ts`: the five delisted ids migrate to GPT Image 2, GPT Image 2.6 Flare, GPT-5.4 Image 2 and MAI-Image 2.6.
+- Types: `AspectRatio` gains `1:3 3:1 5:2 2.35:1`; `ImageResolution` gains `2.5K 3.5K`; `ImageModelDefinition.supportedResolutions` now derives from `ImageResolution`.
+- `SVGModels.ts`: adds Gemini 4 Carbon (⭐, Design Arena SVG #1); Gemini 4 Argon re-priced $2/$10 → $4/$20; Recraft vector ratio list follows its endpoint record. Carbon's 32,768-token AI Studio cap is now the smallest among curated code models (`SVG_MAX_OUTPUT_TOKENS` 32,000 still fits).
+- Tests: the fixture price check reads FLUX.2 Klein 4B from BFL's endpoint (AkashML bills per image + per MP). Gemini 3 Pro Image's 4K resolution exception was removed. The live-contract replay runs the recorded shapes through live sibling models.
+- Release gate: GPT-5 Image expires 2026-12-11; re-probe before shipping and retire it to GPT-5.4 Image 2 if it's gone.
+
 ## [1.5.0] - 2026-11-20
 
 ### Model catalog refresh

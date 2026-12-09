@@ -384,7 +384,7 @@ describe('migration of history saved before modes', () => {
 
   it('opens P2-shaped thread settings (no mode) as Single Shot on a ratio the model lists', () => {
     const legacy = { model: 'recraft/recraft-v4.1', conversationId: 'img-old', conversationHistory: [turn],
-      threadSettings: { model: 'recraft/recraft-v4.1', aspectRatio: '3:2' } } as unknown as Partial<ImageGenerationPersistence>;
+      threadSettings: { model: 'recraft/recraft-v4.1', aspectRatio: '21:9' } } as unknown as Partial<ImageGenerationPersistence>;
     const { result } = renderHook(() => useImageGeneration(legacy));
     expect(result.current.threadSettings).toEqual({ mode: 'edit', model: 'recraft/recraft-v4.1', aspectRatio: '1:1', resolution: 'auto' });
     expect(result.current.mode).toBe('edit');

@@ -410,8 +410,9 @@ describe('controls follow the selected model', () => {
     expect(screen.queryByLabelText('Seed')).toBeNull();
     expect(screen.queryByLabelText('Resolution')).toBeNull();
     const ratio = screen.getByLabelText('Aspect Ratio') as HTMLSelectElement;
-    expect(Array.from(ratio.options).map(option => option.value)).toEqual(['1:1', '3:4', '4:3', '9:16', '16:9', 'auto']);
-    expect(ratio.options[5].textContent).toBe('Auto (model chooses)');
+    expect(Array.from(ratio.options).map(option => option.value))
+      .toEqual(['1:1', '2:1', '1:2', '3:2', '2:3', '4:3', '3:4', '5:4', '4:5', '16:9', '9:16', 'auto']);
+    expect(ratio.options[11].textContent).toBe('Auto (model chooses)');
 
     await pickModel('FLUX.3 Image Klein');
     expect(screen.getByLabelText('Seed')).toBeTruthy();

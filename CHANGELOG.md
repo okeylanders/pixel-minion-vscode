@@ -8,6 +8,21 @@ For detailed technical documentation, see [docs/CHANGELOG-DETAILED.md](docs/CHAN
 
 ## [Unreleased]
 
+### Added
+
+- **Nano Banana 3** — Google's newest image model, in both Conversation and Single Shot, now the recommended Nano Banana.
+- **Single Shot image models** — FLUX 3.1 Image (1K to 4K, including new 2.5K and 3.5K tiers), MAI-Image 2.7, Recraft V4.1 Flash V2, Meta Muse Image, and MiniMax H3 Image and H3 Image Highspeed (up to 16 reference images).
+- **SVG model** — Gemini 4 Carbon, ranked first for SVG on Design Arena, is now a recommended code SVG model.
+- More aspect ratios and reference slots where providers added them: GPT Image, Recraft, Krea 2, FLUX.2 Pro, Grok Imagine (up to 5 references), Qwen Image 2.1 Turbo (up to 10), and 1.5K output for Seedream 5.0 Flash and Pro.
+
+### Changed
+
+- Gemini 4 Argon shows its current price ($4/$20 per 1M tokens, up from $2/$10).
+
+### Removed
+
+- GPT Image 1, GPT Image 1 Mini, GPT-5 Image Mini, MAI-Image 2.5 and MAI-Image 2.5 Pro, which OpenRouter no longer serves. A saved selection switches to GPT Image 2, GPT Image 2.6 Flare, GPT-5.4 Image 2 or MAI-Image 2.6.
+
 ## [1.5.0] - 2026-11-20
 
 ### Added

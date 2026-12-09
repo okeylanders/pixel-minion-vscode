@@ -12,7 +12,7 @@ import { OpenRouterImageClient } from '../../../../infrastructure/ai/clients/Ope
 import type { SecretStorageService } from '../../../../infrastructure/secrets/SecretStorageService';
 import type { LoggingService } from '../../../../infrastructure/logging/LoggingService';
 import { OPENROUTER_IMAGE_MODELS, imageRouteCapabilities } from '../../../../shared/models';
-import chatRoutes from '../../../fixtures/provider-contracts/openrouter-image-chat-routes-2026-11-12.json';
+import chatRoutes from '../../../fixtures/provider-contracts/openrouter-image-chat-routes-2026-12-09.json';
 
 const mockFetch = jest.fn();
 global.fetch = mockFetch as unknown as typeof fetch;

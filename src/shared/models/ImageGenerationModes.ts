@@ -11,10 +11,12 @@
  *
  * Pixel deltas from Frame:
  *   - The conversational set follows the keyed 2026-11-07 probe, re-checked
- *     2026-11-12 (provider-contracts/openrouter-image-chat-routes-2026-11-12.json):
- *     Frame's six Gemini aliases plus Nano Banana 2.1, and the three GPT-5
- *     image wrappers. Meta Muse is gone from both modes: OpenRouter now rejects
- *     it on `/chat/completions` and lists no Image API endpoint for it.
+ *     2026-11-12 and 2026-12-09 (provider-contracts/openrouter-image-chat-routes-2026-12-09.json):
+ *     Frame's six Gemini aliases plus Nano Banana 2.1 and Nano Banana 3, and
+ *     the two GPT-5 image wrappers OpenRouter still serves (GPT-5 Image Mini
+ *     was delisted before 2026-12-09). Meta Muse has no Conversation route:
+ *     OpenRouter rejects it on `/chat/completions`. Since 2026-12-09 it has an
+ *     Image API endpoint, so it is a Single Shot catalog row.
  *   - Conversation also carries the model's audited reference-image bounds
  *     (from its Image API record), so a Conversation request with more
  *     references than the model takes is refused before it is sent. Frame
@@ -44,17 +46,17 @@ export interface ImageRouteCapabilities {
   maxRequestBytes?: number;
 }
 
-// Chat endpoint records and the routing probe checked 2026-11-07 / 2026-11-12.
+// Chat endpoint records and the routing probe checked 2026-11-07 / 2026-11-12 / 2026-12-09.
 // A catalog listing for an image generator alone does not establish a
 // conversational route.
 const GEMINI_CHAT_MODELS = new Set([
-  'google/gemini-nano-banana-2.1',
+  'google/gemini-nano-banana-3', 'google/gemini-nano-banana-2.1',
   'google/gemini-3.1-flash-image', 'google/gemini-3.1-flash-lite-image',
   'google/gemini-2.5-flash-image', 'google/gemini-3-pro-image',
   'google/gemini-3.1-flash-image-preview', 'google/gemini-3-pro-image-preview',
 ]);
 const GPT_CHAT_MODELS = new Set([
-  'openai/gpt-5.4-image-2', 'openai/gpt-5-image', 'openai/gpt-5-image-mini',
+  'openai/gpt-5.4-image-2', 'openai/gpt-5-image',
 ]);
 
 export function imageRouteCapabilities(modelId: string, mode: ImageGenerationMode): ImageRouteCapabilities | undefined {

@@ -10,7 +10,7 @@
  * as such.
  */
 
-import type { AspectRatio } from './messages/imageGeneration';
+import type { AspectRatio, ImageResolution } from './messages/imageGeneration';
 
 export type GenerationType = 'image' | 'svg';
 
@@ -96,7 +96,7 @@ export interface ImageModelDefinition {
    */
   imagePricing?: ImagePricing;
   /** Normalized output tiers published by OpenRouter's Image API. Absent means auto/default only. */
-  supportedResolutions?: readonly ('512' | '768' | '1K' | '1.5K' | '2K' | '4K')[];
+  supportedResolutions?: readonly Exclude<ImageResolution, 'auto'>[];
   /** Exact normalized aspect ratios accepted by the live OpenRouter Image API. */
   supportedAspectRatios?: readonly AspectRatio[];
 }

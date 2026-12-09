@@ -15,11 +15,11 @@ import { TokenUsage } from './tokenUsage';
 /** Normalized aspect ratios published by OpenRouter's Image API. */
 export type AspectRatio =
   | 'auto'
-  | '1:1' | '1:2' | '2:1' | '1:4' | '4:1' | '1:8' | '8:1'
-  | '2:3' | '3:2' | '3:4' | '4:3' | '4:5' | '5:4' | '7:5' | '5:7'
+  | '1:1' | '1:2' | '2:1' | '1:3' | '3:1' | '1:4' | '4:1' | '1:8' | '8:1'
+  | '2:3' | '3:2' | '3:4' | '4:3' | '4:5' | '5:4' | '7:5' | '5:7' | '5:2' | '2.35:1'
   | '9:16' | '16:9' | '21:9'
   | '9:19.5' | '19.5:9' | '9:20' | '20:9' | '9:21';
-export type ImageResolution = 'auto' | '512' | '768' | '1K' | '1.5K' | '2K' | '4K';
+export type ImageResolution = 'auto' | '512' | '768' | '1K' | '1.5K' | '2K' | '2.5K' | '3.5K' | '4K';
 /** `edit` remains the persisted/wire value for the Single Shot UI mode. */
 export type ImageGenerationMode = 'conversation' | 'edit';
 

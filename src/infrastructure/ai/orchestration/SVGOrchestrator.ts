@@ -27,10 +27,11 @@ import { inspectSvgDocument } from '../../../shared/svg/SVGDocumentPolicy';
  * client's 16,384 default a long SVG could stop with `finish_reason:
  * "length"` before the markup closed, which surfaces as "no valid SVG".
  *
- * 32,000 doubles that headroom and stays well under the smallest output cap
- * of any endpoint serving a curated code model (65,536: Gemini 3.8 Flash,
- * and Gemini 4 Argon on vertex/us, as of 2026-11-07), so no endpoint is asked
- * for more than it allows. It is a ceiling, not a charge, but it also bounds a
+ * 32,000 doubles that headroom and stays under the smallest output cap of
+ * any endpoint serving a curated code model (32,768: Gemini 4 Carbon on
+ * google-ai-studio, as of 2026-12-09; it was 65,536 on 2026-11-07), so no
+ * endpoint is asked for more than it allows. Raising this past 32,768 drops
+ * that endpoint from Carbon's routing. It is a ceiling, not a charge, but it also bounds a
  * runaway turn: at most $1.60 at GPT-6 Astra's $50/1M output rate, where 48,000
  * would allow $2.40. The vector client ignores it.
  */

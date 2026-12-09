@@ -5,6 +5,13 @@
  * stand-in bytes. If a refactor changes a request body away from what the
  * provider accepted, or stops accepting a response shape it returned, these
  * fail.
+ *
+ * Both recorded models were delisted before 2026-12-09 (GPT Image 1 Mini and
+ * GPT-5 Image Mini; RETIRED_MODELS), so Pixel now refuses them before a
+ * request. The replays send the same shapes through the closest live sibling,
+ * which shares the route and capabilities that matter here (OpenAI on /images
+ * with Auto; a GPT-5 wrapper on chat with 3:2), and compare against the
+ * recorded body with only `model` swapped.
  */
 import { ImageOrchestrator } from '../../../../infrastructure/ai/orchestration/ImageOrchestrator';
 import { FileImageConversationStore } from '../../../../infrastructure/ai/orchestration/ImageConversationStore';
@@ -28,6 +35,11 @@ const shape = (value: unknown): unknown => JSON.parse(JSON.stringify(value, (_ke
   if (typeof v === 'number' && _key === 'seed') return '<placeholder>';
   return v;
 }));
+
+/** Live stand-ins for the delisted models the qualification used. */
+const SINGLE_SHOT_MODEL = 'openai/gpt-image-2';
+const CONVERSATION_MODEL = 'openai/gpt-5-image';
+const asModel = (request: Record<string, unknown>, model: string) => ({ ...request, model });
 
 const mockFetch = jest.fn();
 beforeEach(() => {
@@ -88,12 +100,13 @@ it('sends a Single Shot text-to-image and its follow-up exactly as OpenRouter ac
   const orchestrator = new ImageOrchestrator(logger);
   orchestrator.setClient(new OpenRouterImageClient(secrets, logger));
 
-  const turn = await orchestrator.generateImage(first.request.prompt as string, { mode: 'edit', model: 'openai/gpt-image-1-mini', aspectRatio: 'auto' });
+  const turn = await orchestrator.generateImage(first.request.prompt as string, { mode: 'edit', model: SINGLE_SHOT_MODEL, aspectRatio: 'auto' });
   await orchestrator.continueConversation(turn.conversationId, followUp.request.prompt as string, { mode: 'edit', turnCount: 1 });
 
   expect(mockFetch.mock.calls[0][0]).toBe(first.url);
-  expect(shape(body(0))).toEqual(shape(first.request));
-  expect(shape(body(1))).toEqual(shape(followUp.request));
+  expect(first.request.model).toBe('openai/gpt-image-1-mini');
+  expect(shape(body(0))).toEqual(shape(asModel(first.request, SINGLE_SHOT_MODEL)));
+  expect(shape(body(1))).toEqual(shape(asModel(followUp.request, SINGLE_SHOT_MODEL)));
   // BYOK: OpenRouter bills nothing, so the turn's cost reads 0.
   expect(turn.usage).toEqual({ promptTokens: 16, completionTokens: 1568, totalTokens: 1584, costUsd: 0 });
   expect(turn.result.seedSupported).toBe(false);
@@ -110,15 +123,16 @@ it('replays a GPT-5 Conversation from its transcript after a restart in the shap
     orchestrator.setClient(new OpenRouterImageClient(secrets, logger));
     return orchestrator;
   };
-  const turn = await make().generateImage('A blue knight on a white background, simple flat style', { mode: 'conversation', model: 'openai/gpt-5-image-mini', aspectRatio: '3:2' });
+  const turn = await make().generateImage('A blue knight on a white background, simple flat style', { mode: 'conversation', model: CONVERSATION_MODEL, aspectRatio: '3:2' });
   await make().continueConversation(turn.conversationId, 'Now give the knight a red shield', {
-    mode: 'conversation', turnCount: 1, model: 'openai/gpt-5-image-mini', aspectRatio: '3:2', resolution: 'auto',
+    mode: 'conversation', turnCount: 1, model: CONVERSATION_MODEL, aspectRatio: '3:2', resolution: 'auto',
   });
 
-  expect(shape(body(0))).toEqual(shape(first.request));
+  expect(first.request.model).toBe('openai/gpt-5-image-mini');
+  expect(shape(body(0))).toEqual(shape(asModel(first.request, CONVERSATION_MODEL)));
   // The assistant turn comes back whole: content null, refusal, reasoning and
   // the encrypted reasoning item, exactly the fields the provider returned.
-  expect(shape(body(1))).toEqual(shape(second.request));
+  expect(shape(body(1))).toEqual(shape(asModel(second.request, CONVERSATION_MODEL)));
 });
 
 it('stops at the BYOK routing refusal without a second call', async () => {

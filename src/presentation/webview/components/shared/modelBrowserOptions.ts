@@ -5,7 +5,7 @@
  * Shared with Frame: the provider/family/label helpers, the unit-aware image
  * pricing labels and `modelDefinitionToBrowserOption`. Pixel deltas:
  *   - `PROVIDER_LABELS` keeps Frame's image/text providers (not its video
- *     ones) and adds `krea`, `qwen`.
+ *     ones) and adds `krea`, `minimax`, `qwen`.
  *   - Metadata narratives say "image" where Frame's say "frame".
  *   - Metadata may carry `retiresOn` (OpenRouter `expiration_date`), shown as
  *     a warn badge. Frame has no expiring image model yet; upstream with one.
@@ -35,6 +35,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   krea: 'Krea',
   meta: 'Meta',
   microsoft: 'Microsoft',
+  minimax: 'MiniMax',
   openai: 'OpenAI',
   qwen: 'Qwen',
   recraft: 'Recraft',
@@ -52,6 +53,13 @@ interface ModelMetadata {
 }
 
 const IMAGE_MODEL_METADATA: Record<string, ModelMetadata> = {
+  'google/gemini-nano-banana-3': { releaseDate: '2026-12-08', narrative: 'Google’s successor to Nano Banana 2.1 for generation and editing, at the same output-token rate, with up to 14 references and 1K–4K output.' },
+  'black-forest-labs/flux-3-1-image': { releaseDate: '2026-12-03', narrative: 'Newest FLUX for generation and multi-reference edits with up to 10 images, across six output tiers from 1K to 4K.' },
+  'microsoft/mai-image-2.7': { releaseDate: '2026-11-17', narrative: 'Precision tier of MAI-Image 2.7 (public preview) for design-ready visuals and reference-guided edits.' },
+  'recraft/recraft-v4.1-flash-v2': { releaseDate: '2026-11-13', narrative: 'Updated V4.1 Flash for very cheap Recraft drafts from a text prompt alone; it takes no reference images.' },
+  'minimax/minimax-h3-image-highspeed': { releaseDate: '2026-11-11', narrative: 'Faster MiniMax H3 with the same limits: compose or edit from up to 16 references at 1K–4K.' },
+  'minimax/minimax-h3-image': { releaseDate: '2026-11-10', narrative: 'Low token-rate generation, editing and composition from up to 16 references, with 1K–4K output and wide aspect ratios.' },
+  'meta/muse-image': { releaseDate: '2026-08-26', narrative: 'Meta’s agentic image model plans the image before rendering, for generation and edits with up to ten references.' },
   // OpenRouter catalog creation dates (`created`), checked 2026-11-07.
   // Image API (Single Shot) rows added with the P3 transport; dates checked 2026-11-12.
   'openai/gpt-image-2.6-sunburst': { releaseDate: '2026-11-04', narrative: 'OpenAI’s newest detail-optimized tier for dense compositions, text-heavy layouts, and edits that stay consistent from one pass to the next.' },
@@ -72,8 +80,6 @@ const IMAGE_MODEL_METADATA: Record<string, ModelMetadata> = {
   'krea/krea-2-medium': { releaseDate: '2026-07-20', narrative: 'Balanced Krea tier for everyday image generation at a lower cost.' },
   'krea/krea-2-medium-turbo': { releaseDate: '2026-07-20', narrative: 'Fastest Krea lane for rapid iteration and cheap drafts.' },
   'openai/gpt-image-2': { releaseDate: '2026-06-24', narrative: 'Premium OpenAI image generation for final-quality compositions and text-sensitive edits.' },
-  'openai/gpt-image-1': { releaseDate: '2026-06-24', narrative: "OpenAI's general GPT Image model (the tier below GPT Image 2); solid instruction following for edits and text-in-image." },
-  'openai/gpt-image-1-mini': { releaseDate: '2026-06-24', narrative: 'Compact OpenAI image model for cheaper drafts and quick alternates.' },
   'sourceful/riverflow-v2.6-pro': { releaseDate: '2026-10-29', narrative: 'Flagship Riverflow 2.6 for text-to-image and edits, planning each image before it renders.' },
   'bytedance-seed/seedream-5-0-flash': { releaseDate: '2026-10-01', narrative: 'Fast Seedream editing with up to 14 references.' },
   'bytedance-seed/seedream-5-5': { releaseDate: '2026-11-12', narrative: 'Generate, edit, or combine images with up to ten references and selectable 1K, 1.5K, and 2K output.' },
@@ -91,9 +97,6 @@ const IMAGE_MODEL_METADATA: Record<string, ModelMetadata> = {
   'google/gemini-2.5-flash-image': { releaseDate: '2025-10-07', narrative: 'The earlier Nano Banana workhorse, retained for its familiar Flash-image behavior and modest price.' },
   'openai/gpt-5.4-image-2': { releaseDate: '2026-04-21', narrative: "OpenAI's higher-end image path for complex instruction following and text-aware visual edits." },
   'openai/gpt-5-image': { releaseDate: '2025-10-14', retiresOn: '2026-12-11', narrative: 'General OpenAI image generation with stronger language grounding than the mini tier. OpenRouter retires it on December 11, 2026.' },
-  'openai/gpt-5-image-mini': { releaseDate: '2025-10-16', retiresOn: '2026-12-01', narrative: 'Lower-cost OpenAI image model for drafts, alternates, and quick visual passes. OpenRouter retires it on December 1, 2026.' },
-  'microsoft/mai-image-2.5': { releaseDate: '2026-06-02', narrative: "Microsoft's MAI-Image via Azure for photorealistic and artistic generation with aspect-ratio control." },
-  'microsoft/mai-image-2.5-pro': { releaseDate: '2026-07-23', narrative: 'Higher-fidelity MAI-Image tier for more demanding prompts and cleaner detail.' },
   'black-forest-labs/flux.2-klein-4b': { releaseDate: '2026-01-14', narrative: 'Small FLUX.2 model for very cheap drafts and broad visual exploration.' },
   'black-forest-labs/flux.2-pro': { releaseDate: '2025-11-25', narrative: 'Balanced FLUX.2 model for photoreal and cinematic image generation.' },
   'black-forest-labs/flux.2-flex': { releaseDate: '2025-11-25', narrative: 'Flexible FLUX.2 tier for more demanding prompts and composition control.' },
@@ -118,8 +121,9 @@ const SVG_MODEL_METADATA: Record<string, ModelMetadata> = {
   'recraft/recraft-v4.1-pro-vector': { releaseDate: '2026-05-13', narrative: "Recraft's premium native-vector lane for polished, scalable SVG artwork without code generation." },
   'recraft/recraft-v4.1-vector': { releaseDate: '2026-05-13', narrative: 'Budget native-vector generation for scalable SVG drafts and graphic exploration.' },
   'openai/gpt-6.1-terra': { releaseDate: '2026-10-26', narrative: 'Mid-tier OpenAI model that OpenRouter describes as particularly strong at reading screenshots, for affordable SVG from a visual reference.' },
-  'google/gemini-4-argon': { releaseDate: '2026-10-13', narrative: "Google's flagship reasoning model for complex SVG geometry and close prompt following, at a lower output rate than Gemini 3.1 Pro." },
+  'google/gemini-4-argon': { releaseDate: '2026-10-13', narrative: "Google's flagship reasoning model for complex SVG geometry and close prompt following." },
   'google/gemini-4-neon': { releaseDate: '2026-11-18', narrative: 'Google’s coding and vision model for generating editable SVG from written briefs and image references.' },
+  'google/gemini-4-carbon': { releaseDate: '2026-11-10', narrative: 'Frontier Gemini 4 model for coding and complex reasoning; first on Design Arena’s SVG leaderboard in OpenRouter’s 2026-12-09 feed.' },
   'anthropic/claude-haiku-5.5': { releaseDate: '2026-10-07', narrative: 'Small, fast Claude for very cheap SVG drafts and quick iterations.' },
   'openai/gpt-6.1-sol': { releaseDate: '2026-09-29', narrative: "OpenAI's Sol tier, below Astra, for complex SVG geometry, detailed creative direction, and reliable code structure." },
   'openai/gpt-6.2-astra': { releaseDate: '2026-11-17', narrative: 'OpenAI’s flagship coding and vision model for detailed SVG compositions and reference-guided refinement.' },

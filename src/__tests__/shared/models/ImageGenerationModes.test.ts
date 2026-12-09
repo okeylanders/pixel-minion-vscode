@@ -3,17 +3,17 @@
  *
  * Adapted from frame-minion@40e7949
  * packages/core/src/__tests__/infrastructure/ai/clients/ImageGenerationModes.test.ts,
- * re-based on Pixel's 2026-11-12 fixtures:
- *   - openrouter-image-chat-routes-2026-11-12.json: chat endpoint records for
+ * re-based on Pixel's provider fixtures (first captured 2026-11-12, re-captured 2026-12-09):
+ *   - openrouter-image-chat-routes-2026-12-09.json: chat endpoint records for
  *     the conversational set and a free routing probe of every catalog id;
- *   - openrouter-image-endpoints-2026-11-12.json: each id's Image API
+ *   - openrouter-image-endpoints-2026-12-09.json: each id's Image API
  *     endpoint records, intersected across endpoints.
  * When the catalog or a route changes, re-capture both (see the audit's
  * refresh procedure) rather than editing the expectations.
  */
 import { imageRouteCapabilities, defaultImageMode, OPENROUTER_IMAGE_MODELS } from '../../../shared/models';
-import chatRoutes from '../../fixtures/provider-contracts/openrouter-image-chat-routes-2026-11-12.json';
-import endpoints from '../../fixtures/provider-contracts/openrouter-image-endpoints-2026-11-12.json';
+import chatRoutes from '../../fixtures/provider-contracts/openrouter-image-chat-routes-2026-12-09.json';
+import endpoints from '../../fixtures/provider-contracts/openrouter-image-endpoints-2026-12-09.json';
 
 type ProbeResult = 'chat-routable' | 'image-api-only';
 const probe = chatRoutes.probe.results as Record<string, ProbeResult>;
@@ -40,8 +40,8 @@ describe('conversational routes', () => {
       'google/gemini-3.1-flash-image-preview',
       'google/gemini-3.1-flash-lite-image',
       'google/gemini-nano-banana-2.1',
+      'google/gemini-nano-banana-3',
       'openai/gpt-5-image',
-      'openai/gpt-5-image-mini',
       'openai/gpt-5.4-image-2',
     ]);
     for (const model of conversational) {
@@ -55,11 +55,19 @@ describe('conversational routes', () => {
     }
   });
 
-  it('keeps Muse out of both modes: OpenRouter rejects it on chat and lists no Image API endpoint', () => {
+  it('offers Muse only in Single Shot: OpenRouter rejects it on chat but now lists an Image API endpoint', () => {
     expect(probe['meta/muse-image']).toBe('image-api-only');
-    expect(records['meta/muse-image'].endpointCount).toBe(0);
-    expect(catalogIds).not.toContain('meta/muse-image');
+    expect(records['meta/muse-image'].endpointCount).toBe(1);
+    expect(catalogIds).toContain('meta/muse-image');
+    expect(imageRouteCapabilities('meta/muse-image', 'edit')?.transport).toBe('images');
     expect(imageRouteCapabilities('meta/muse-image', 'conversation')).toBeUndefined();
+  });
+
+  it('lists no id OpenRouter has delisted, and records why each one left', () => {
+    const delisted = Object.keys(chatRoutes.delisted);
+    expect(delisted.sort()).toEqual([...endpoints.delisted].sort());
+    expect(catalogIds.filter(id => delisted.includes(id))).toEqual([]);
+    for (const id of delisted) expect(records[id]).toBeUndefined();
   });
 
   it('chooses Conversation for a new thread only where the route is verified', () => {
@@ -135,7 +143,9 @@ describe('Single Shot capabilities', () => {
     });
     expect(imageRouteCapabilities('sourceful/riverflow-v2.6-pro', 'edit')?.maxRequestBytes).toBe(4.5 * 1024 * 1024);
     expect(imageRouteCapabilities('google/gemini-3-pro-image', 'conversation')?.maxRequestBytes).toBeUndefined();
-    expect(imageRouteCapabilities('openai/gpt-image-1', 'edit')?.supportedAspectRatios).toEqual(['1:1', '2:3', '3:2', 'auto']);
+    expect(imageRouteCapabilities('openai/gpt-5-image', 'edit')?.supportedAspectRatios).toEqual(['1:1', '2:3', '3:2', 'auto']);
+    expect(imageRouteCapabilities('black-forest-labs/flux-3-1-image', 'edit')?.supportedResolutions)
+      .toEqual(['1K', '1.5K', '2K', '2.5K', '3.5K', '4K']);
   });
 
   it('gives a custom id permissive Single Shot with automatic dimensions, and no Conversation', () => {
@@ -156,15 +166,24 @@ describe('catalog capabilities match the Image API endpoint records', () => {
    * Documented exceptions to "a capability counts only when every endpoint
    * advertises it". Each is a deliberate catalog choice, not drift.
    */
-  const RESOLUTION_UNION: Record<string, string> = {
-    // 4K is served by google-ai-studio/global only; vertex/global stops at 2K (audit O4; Frame keeps the union).
-    'google/gemini-3-pro-image': '4K on one of two endpoints',
+  // Empty since 2026-12-09: Gemini 3 Pro Image's vertex/global endpoint now lists 4K too (audit O4 closed).
+  const RESOLUTION_UNION: Record<string, string> = {};
+  /**
+   * Rows priced from one named endpoint because another endpoint's pricing has a different shape.
+   * AkashML (new for FLUX.2 Klein 4B by 2026-12-09) bills $0.014 per image plus $0.001 per megapixel;
+   * the catalog's per-megapixel rate is Black Forest Labs' own.
+   */
+  const PRICING_ENDPOINT: Record<string, string> = {
+    'black-forest-labs/flux.2-klein-4b': 'black-forest-labs',
   };
   /** Prices are the standard tier: a `…/flex` endpoint's discounted rate is not the catalog's. */
-  const standardPricing = (record: EndpointRecord) =>
-    record.endpoints.filter(endpoint => !endpoint.providerSlug.endsWith('/flex')).flatMap(endpoint => endpoint.pricing);
-  const lowest = (record: EndpointRecord, billable: string[], unit: string) => {
-    const costs = standardPricing(record)
+  const standardPricing = (id: string, record: EndpointRecord) =>
+    record.endpoints
+      .filter(endpoint => !endpoint.providerSlug.endsWith('/flex'))
+      .filter(endpoint => !PRICING_ENDPOINT[id] || endpoint.providerSlug === PRICING_ENDPOINT[id])
+      .flatMap(endpoint => endpoint.pricing);
+  const lowest = (id: string, record: EndpointRecord, billable: string[], unit: string) => {
+    const costs = standardPricing(id, record)
       .filter(entry => billable.includes(entry.billable) && entry.unit === unit)
       .map(entry => (unit === 'token' ? entry.cost_usd * 1e6 : entry.cost_usd));
     return costs.length ? Math.min(...costs) : undefined;
@@ -184,8 +203,8 @@ describe('catalog capabilities match the Image API endpoint records', () => {
     expect({ seed: model.supportsSeed !== false }).toEqual({ seed: record.supportsSeed });
 
     const unit = { image: 'image', megapixel: 'megapixel', 'image-token': 'token' }[model.imagePricing!.unit];
-    expect(model.imagePricing!.output).toBeCloseTo(lowest(record, ['output_image'], unit)!, 9);
-    const input = lowest(record, ['input_image', 'input_reference'], unit);
+    expect(model.imagePricing!.output).toBeCloseTo(lowest(model.id, record, ['output_image'], unit)!, 9);
+    const input = lowest(model.id, record, ['input_image', 'input_reference'], unit);
     if (model.imagePricing!.input !== undefined && input !== undefined) {
       expect(model.imagePricing!.input).toBeCloseTo(input, 9);
     }

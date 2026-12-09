@@ -165,7 +165,7 @@ describe('SettingsHandler', () => {
     it('leaves Image API models alone now that Pixel speaks the Image API', async () => {
       // These were migrated as `images-api-only` until roadmap P3.
       savedSettings({ imageModel: 'krea/krea-2-large' });
-      savedScopes({ imageModel: { globalValue: 'krea/krea-2-large', workspaceValue: 'openai/gpt-image-1' } });
+      savedScopes({ imageModel: { globalValue: 'krea/krea-2-large', workspaceValue: 'openai/gpt-image-2.5-flare' } });
 
       await requestSettings();
 

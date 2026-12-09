@@ -5,9 +5,10 @@
  * applies it on read and persists the replacement, so a stale
  * `pixelMinion.imageModel` or `pixelMinion.svgModel` never reaches a request.
  *
- * Verified 2026-11-07: delisted ids against `/api/v1/models`,
- * `/api/v1/images/models` and each id's `/endpoints` record (see
- * docs/model-catalog-audit-2026-11-07.md).
+ * Verified 2026-11-07 and 2026-12-09: delisted ids against `/api/v1/models`,
+ * `/api/v1/images/models`, each id's `/endpoints` record and the free chat
+ * routing probe (see docs/model-catalog-audit-2026-11-07.md and
+ * docs/model-catalog-audit-2026-12-09.md).
  *
  * Models OpenRouter serves only through its Image API used to be listed here
  * too (reason `images-api-only`). Pixel speaks that API since roadmap P3, so
@@ -38,6 +39,15 @@ export const RETIRED_MODELS: Readonly<Record<string, RetiredModel>> = {
   'sourceful/riverflow-v2-fast-preview': { replacement: 'sourceful/riverflow-v2.5-fast', reason: 'delisted' },
   'anthropic/claude-opus-4': { replacement: 'anthropic/claude-opus-5.5', reason: 'delisted' },
   'anthropic/claude-opus-5-fast': { replacement: 'anthropic/claude-opus-5.5', reason: 'delisted' },
+  // Delisted before 2026-12-09 (0 endpoints; the probe answers "no provider serves this model anymore",
+  // or for MAI "deprecated by Microsoft on Nov 27, 2026. Use … microsoft/mai-image-2.6 (GA)").
+  'openai/gpt-image-1': { replacement: 'openai/gpt-image-2', reason: 'delisted' },
+  // No Mini tier remains; Flare is OpenAI's speed-optimized Image API model.
+  'openai/gpt-image-1-mini': { replacement: 'openai/gpt-image-2.6-flare', reason: 'delisted' },
+  // Conversation-capable successor at a lower token rate than GPT-5 Image.
+  'openai/gpt-5-image-mini': { replacement: 'openai/gpt-5.4-image-2', reason: 'delisted' },
+  'microsoft/mai-image-2.5': { replacement: 'microsoft/mai-image-2.6', reason: 'delisted' },
+  'microsoft/mai-image-2.5-pro': { replacement: 'microsoft/mai-image-2.6', reason: 'delisted' },
 };
 
 /** Replacement id per retired id (derived from {@link RETIRED_MODELS}). */
