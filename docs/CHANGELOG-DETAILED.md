@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-09
+
 ### Model catalog audit (2026-12-09)
 
 Source: [docs/model-catalog-audit-2026-12-09.md](model-catalog-audit-2026-12-09.md). Public OpenRouter feeds and the zero-spend chat routing probe only; no paid calls.
@@ -21,7 +23,7 @@ Source: [docs/model-catalog-audit-2026-12-09.md](model-catalog-audit-2026-12-09.
 - Types: `AspectRatio` gains `1:3 3:1 5:2 2.35:1`; `ImageResolution` gains `2.5K 3.5K`; `ImageModelDefinition.supportedResolutions` now derives from `ImageResolution`.
 - `SVGModels.ts`: adds Gemini 4 Carbon (⭐, Design Arena SVG #1); Gemini 4 Argon re-priced $2/$10 → $4/$20; Recraft vector ratio list follows its endpoint record. Carbon's 32,768-token AI Studio cap is now the smallest among curated code models (`SVG_MAX_OUTPUT_TOKENS` 32,000 still fits).
 - Tests: the fixture price check reads FLUX.2 Klein 4B from BFL's endpoint (AkashML bills per image + per MP). Gemini 3 Pro Image's 4K resolution exception was removed. The live-contract replay runs the recorded shapes through live sibling models.
-- Release gate: GPT-5 Image expires 2026-12-11; re-probe before shipping and retire it to GPT-5.4 Image 2 if it's gone.
+- GPT-5 Image expires 2026-12-11 (after this release). It stays listed with its retirement badge; the next catalog pass retires it to GPT-5.4 Image 2.
 
 ## [1.5.0] - 2026-11-20
 

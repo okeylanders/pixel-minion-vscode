@@ -37,11 +37,15 @@
 
 ---
 
-## 🎉 What's New in v1.5.0
+## 🎉 What's New in v1.6.0
 
-> **SVG** — GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 4 Neon can turn prompts and image references into editable SVG.
+> **Nano Banana 3** — Google's newest image model, in Conversation and Single Shot.
 >
-> **Image Single Shot** — MAI-Image 2.7 Flash works with up to five reference images. Seedream 5.5 works with up to ten and adds seed control and selectable output sizes.
+> **More Single Shot models** — FLUX 3.1 Image (up to 4K), MAI-Image 2.7, Recraft V4.1 Flash V2, Meta Muse Image, and MiniMax H3 Image with up to 16 reference images. Many existing models gain aspect ratios and reference slots.
+>
+> **SVG** — Gemini 4 Carbon, ranked first for SVG on Design Arena, joins the recommended code models.
+>
+> **Retired models** — Models OpenRouter no longer serves (GPT Image 1 / 1 Mini, GPT-5 Image Mini, MAI-Image 2.5 / 2.5 Pro) are removed, and a saved selection moves to its successor.
 >
 > **📋 Full Changelog** - See [CHANGELOG.md](CHANGELOG.md) for complete release notes.
 
@@ -153,13 +157,14 @@ Generate images from text prompts or refine existing images with AI.
 
 | Model | Description |
 |-------|-------------|
-| **Nano Banana 2 / 2.1 / Pro** | Google's image models, with Conversation support; Nano Banana 2 is the default |
+| **Nano Banana 3 / 2 / 2.1 / Pro** | Google's image models, with Conversation support; Nano Banana 2 is the default and Nano Banana 3 is recommended |
 | **GPT Image 2 / 2.5 / 2.6** | OpenAI image generation through Single Shot |
 | **GPT-5 image models** | Conversation support; the browser shows retirement notices where applicable |
-| **FLUX.3 / FLUX.3 Klein** | Black Forest Labs image models |
+| **FLUX 3.1 / FLUX.3 / FLUX.3 Klein** | Black Forest Labs image models |
 | **Qwen Image 3 / 3 Pro / 2.1 Turbo** | Qwen image generation |
 | **Krea K3 Edit / Recraft Styles** | Models that require reference images |
-| **Seedream 5.5 / MAI-Image 2.7 Flash** | Single Shot generation and reference-guided edits |
+| **Seedream 5.5 / MAI-Image 2.7 / 2.7 Flash** | Single Shot generation and reference-guided edits |
+| **Meta Muse Image / MiniMax H3 Image** | Single Shot generation with up to 10 / 16 reference images |
 | **Riverflow / Grok Imagine** | Additional image families in the model browser |
 
 Search the model browser or group it by provider, family or release date. Each card shows the model's supported options and pricing basis. The list is filtered by the selected mode.
@@ -216,7 +221,7 @@ Generate native vector graphics with Recraft or SVG markup with text models.
 | **Recraft V4.1 Pro Vector** | Default — native SVG, 1:1 output |
 | **Recraft V4.1 Vector** | Lower-cost native SVG, 1:1 output |
 | **Claude Opus 5.5 / Fable 5.2** | Recommended for SVG code generation |
-| **GPT-6.2 Astra / GPT-6.2 Sol** | Recommended for SVG code generation |
+| **Gemini 4 Carbon / GPT-6.2 Astra / GPT-6.2 Sol** | Recommended for SVG code generation |
 | **Gemini 4 Neon / Gemini 4 Argon / Gemini 3.8 Flash** | Additional SVG code models |
 
 The model browser separates Native SVG from SVG code models and includes additional Anthropic, OpenAI and xAI options.
@@ -282,8 +287,8 @@ Click the **gear icon** in the Pixel Minion header for settings:
 
 ### Model Selection
 
-- **Image Model** - Model for image generation (recommended: Nano Banana 2)
-- **SVG Model** - Model for SVG generation. Recraft V4.1 Pro Vector is the default. Code recommendations include Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol.
+- **Image Model** - Model for image generation (default: Nano Banana 2; Nano Banana 3 is recommended)
+- **SVG Model** - Model for SVG generation. Recraft V4.1 Pro Vector is the default. Code recommendations include Gemini 4 Carbon, Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol.
 
 Picker selections save automatically and sync with your VS Code preferences. To enter a custom model ID, use the field beneath the picker and press Use or Enter. API keys have explicit Save and Clear controls.
 

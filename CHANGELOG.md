@@ -8,6 +8,8 @@ For detailed technical documentation, see [docs/CHANGELOG-DETAILED.md](docs/CHAN
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-09
+
 ### Added
 
 - **Nano Banana 3** — Google's newest image model, in both Conversation and Single Shot, now the recommended Nano Banana.
