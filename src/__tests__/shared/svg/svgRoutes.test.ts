@@ -36,6 +36,12 @@ describe('svgRoutes', () => {
     }
   });
 
+  it('keeps expiring image aliases off the SVG route after they leave the picker', () => {
+    expect(svgModelRefusal('google/gemini-3.1-flash-image-preview')).toMatch(/makes raster images/);
+    expect(svgModelRefusal('Google/Gemini-3-Pro-Image-Preview:nitro')).toMatch(/makes raster images/);
+    expect(svgModelRefusal('anthropic/claude-opus-5-fast')).toBeNull();
+  });
+
   it('classifies the model an id names, whatever its :variant or casing (PR #18 R18-1)', () => {
     for (const model of OPENROUTER_IMAGE_MODELS) {
       for (const id of [`${model.id}:nitro`, `${model.id}:floor`, model.id.toUpperCase(), `${model.id.toUpperCase()}:free`]) {

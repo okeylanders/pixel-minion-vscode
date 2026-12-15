@@ -15,7 +15,7 @@ describe('ImageConversationManager', () => {
 
   it('preserves assistant content, images, and reasoning details for continuation', () => {
     const manager = new ImageConversationManager(logger as unknown as LoggingService);
-    const conversation = manager.create('google/gemini-3.1-flash-image-preview', '16:9');
+    const conversation = manager.create('google/gemini-3.1-flash-image', '16:9');
 
     manager.addUserMessage(conversation.id, 'A cartoon tree');
     manager.addAssistantResponse(conversation.id, {
@@ -60,7 +60,7 @@ describe('ImageConversationManager', () => {
 
   it('strips unsigned assistant image parts for gemini and keeps last images for user-side continuation', () => {
     const manager = new ImageConversationManager(logger as unknown as LoggingService);
-    const conversation = manager.create('google/gemini-3.1-flash-image-preview', '16:9');
+    const conversation = manager.create('google/gemini-3.1-flash-image', '16:9');
 
     manager.addUserMessage(conversation.id, 'A cartoon tree');
     manager.addAssistantResponse(conversation.id, {
@@ -113,7 +113,7 @@ describe('ImageConversationManager', () => {
 
   it('strips unsigned Gemini image parts without touching the provider result', () => {
     const manager = new ImageConversationManager(logger as unknown as LoggingService);
-    const conversation = manager.create('google/gemini-3.1-flash-image-preview', '1:1');
+    const conversation = manager.create('google/gemini-3.1-flash-image', '1:1');
     const assistantMessage = {
       role: 'assistant' as const,
       content: [

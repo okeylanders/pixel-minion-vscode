@@ -17,7 +17,7 @@ import type { SecretStorageService } from '@secrets';
 
 const logger = { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() } as unknown as LoggingService;
 const secrets = { getApiKey: async () => 'test-key', hasApiKey: async () => true } as unknown as SecretStorageService;
-const model = 'google/gemini-3.1-flash-image-preview';
+const model = 'google/gemini-3.1-flash-image';
 const image = 'data:image/png;base64,QUJD';
 const svg = '<svg viewBox="0 0 10 10"><circle r="4"/></svg>';
 const assistant = {

@@ -221,8 +221,9 @@ Generate native vector graphics with Recraft or SVG markup with text models.
 | **Recraft V4.1 Pro Vector** | Default — native SVG, 1:1 output |
 | **Recraft V4.1 Vector** | Lower-cost native SVG, 1:1 output |
 | **Claude Opus 5.5 / Fable 5.2** | Recommended for SVG code generation |
-| **Gemini 4 Carbon / GPT-6.2 Astra / GPT-6.2 Sol** | Recommended for SVG code generation |
-| **Gemini 4 Neon / Gemini 4 Argon / Gemini 3.8 Flash** | Additional SVG code models |
+| **Gemini 4 Carbon / GPT-6.3 Astra / GPT-6.2 Sol** | Recommended for SVG code generation |
+| **Gemini 4 Neon / Gemini 4 Argon / Gemini 4 Hydrogen / Gemini 3.8 Flash** | Additional SVG code models |
+| **DeepSeek V4.1 Flash 1214 / Muse Spark 1.3** | Lower-cost SVG code models with image input |
 
 The model browser separates Native SVG from SVG code models and includes additional Anthropic, OpenAI and xAI options.
 
@@ -288,7 +289,7 @@ Click the **gear icon** in the Pixel Minion header for settings:
 ### Model Selection
 
 - **Image Model** - Model for image generation (default: Nano Banana 2; Nano Banana 3 is recommended)
-- **SVG Model** - Model for SVG generation. Recraft V4.1 Pro Vector is the default. Code recommendations include Gemini 4 Carbon, Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol.
+- **SVG Model** - Model for SVG generation. Recraft V4.1 Pro Vector is the default. Code recommendations include Gemini 4 Carbon, Claude Opus 5.5, Claude Fable 5.2, GPT-6.3 Astra and GPT-6.2 Sol.
 
 Picker selections save automatically and sync with your VS Code preferences. To enter a custom model ID, use the field beneath the picker and press Use or Enter. API keys have explicit Save and Clear controls.
 

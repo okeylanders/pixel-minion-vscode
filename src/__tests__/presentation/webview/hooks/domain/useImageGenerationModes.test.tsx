@@ -484,7 +484,9 @@ describe('the Image tab', () => {
     const conversational = OPENROUTER_IMAGE_MODELS.filter(entry => imageRouteCapabilities(entry.id, 'conversation'));
     fireEvent.click(screen.getByRole('button', { name: /Current model:/ }));
     const browser = screen.getByRole('dialog', { name: /browser/ });
-    expect(conversational).toHaveLength(9);
+    expect(within(browser).getByRole('button', { name: /^Nano Banana 2 \(Google:/ })).toBeTruthy();
+    expect(within(browser).getByRole('button', { name: /^Nano Banana Pro \(Google:/ })).toBeTruthy();
+    expect(within(browser).queryByRole('button', { name: /Nano Banana (2|Pro) Preview/ })).toBeNull();
     expect(browser.querySelectorAll('.model-browser-card')).toHaveLength(conversational.length);
     expect(within(browser).queryByRole('button', { name: 'Recraft V4.1' })).toBeNull();
     expect(within(browser).getByRole('button', { name: 'GPT-5.4 Image 2' })).toBeTruthy();
@@ -493,6 +495,7 @@ describe('the Image tab', () => {
     fireEvent.click(screen.getByRole('button', { name: /Current model:/ }));
     const singleShot = screen.getByRole('dialog', { name: /browser/ });
     expect(within(singleShot).getByRole('button', { name: 'Recraft V4.1' })).toBeTruthy();
+    expect(within(singleShot).queryByRole('button', { name: /Nano Banana (2|Pro) Preview/ })).toBeNull();
     expect(singleShot.querySelectorAll('.model-browser-card')).toHaveLength(OPENROUTER_IMAGE_MODELS.length);
   });
 

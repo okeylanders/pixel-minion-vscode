@@ -110,6 +110,8 @@ export interface TextPricing {
   inputPer1M: number;
   /** USD per 1,000,000 output tokens (reasoning tokens bill at this rate too). */
   outputPer1M: number;
+  /** When the standard rates vary, explain the basis of the estimate. */
+  note?: string;
 }
 
 /** Pixel-only: a Recraft-style model that returns SVG directly. Reuses the image shape and pricing. */
