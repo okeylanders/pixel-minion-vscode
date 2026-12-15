@@ -37,6 +37,9 @@ export interface RetiredModel {
 }
 
 export const RETIRED_MODELS: Readonly<Record<string, RetiredModel>> = {
+  // Both preview aliases expire on 2026-12-28. Their stable counterparts support both modes.
+  'google/gemini-3.1-flash-image-preview': { replacement: 'google/gemini-3.1-flash-image', reason: 'expiring' },
+  'google/gemini-3-pro-image-preview': { replacement: 'google/gemini-3-pro-image', reason: 'expiring' },
   // Delisted — the first five shipped in v1.3.0. Each points at the catalog's successor
   // (a test pins that every replacement is a catalog id).
   'x-ai/grok-imagine-image-quality': { replacement: 'x-ai/grok-imagine-image-2.0', reason: 'delisted' },

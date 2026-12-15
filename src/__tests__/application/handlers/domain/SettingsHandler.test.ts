@@ -162,6 +162,25 @@ describe('SettingsHandler', () => {
       );
     });
 
+    it('moves Gemini previews to stable models and clears the user value that matches the default', async () => {
+      mockConfig.update.mockResolvedValue(undefined);
+      const globalValue = 'google/gemini-3.1-flash-image-preview';
+      const workspaceValue = 'google/gemini-3-pro-image-preview';
+      savedScopes({ imageModel: { globalValue, workspaceValue } });
+      savedSettings({ imageModel: workspaceValue });
+
+      await requestSettings();
+
+      expect(mockConfig.update.mock.calls).toEqual([
+        ['imageModel', undefined, vscode.ConfigurationTarget.Global],
+        ['imageModel', 'google/gemini-3-pro-image', vscode.ConfigurationTarget.Workspace],
+      ]);
+      expect(postMessage).toHaveBeenCalledWith(expect.objectContaining({
+        type: MessageType.SETTINGS_DATA,
+        payload: expect.objectContaining({ imageModel: 'google/gemini-3-pro-image' }),
+      }));
+    });
+
     it('says an expiring model is being retired, not that it is gone', async () => {
       mockConfig.update.mockResolvedValue(undefined);
       savedScopes({ imageModel: { globalValue: 'openai/gpt-5-image' } });

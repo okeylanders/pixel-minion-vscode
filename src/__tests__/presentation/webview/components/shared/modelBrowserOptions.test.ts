@@ -114,14 +114,6 @@ describe('modelBrowserOptions', () => {
       expect(option.costLabel).toBeUndefined();
       expect(option.badges).toEqual([{ label: 'image output' }]);
     });
-
-    it.each([
-      ['google/gemini-3.1-flash-image-preview', 'google/gemini-3.1-flash-image'],
-      ['google/gemini-3-pro-image-preview', 'google/gemini-3-pro-image'],
-    ])('prices the %s preview alias by mirroring its parent', (previewId, parentId) => {
-      expect(modelDefinitionToBrowserOption(imageModel(previewId)).costLabel)
-        .toBe(modelDefinitionToBrowserOption(imageModel(parentId)).costLabel);
-    });
   });
 
   describe('2026-11-07 catalog refresh', () => {
@@ -231,6 +223,32 @@ describe('modelBrowserOptions', () => {
       expect(option.releaseDate).toBe('2026-11-10');
       expect(option.badges).toContainEqual({ label: 'recommended', tone: 'accent' });
       expect(svgModel('google/gemini-4-argon')).toMatchObject({ textPricing: { inputPer1M: 4, outputPer1M: 20 } });
+    });
+  });
+
+  describe('December SVG additions', () => {
+    it.each([
+      ['openai/gpt-6.3-astra', 'OpenAI', '2026-12-11', '$8/$40', 'medium'],
+      ['deepseek/deepseek-v4.1-flash-1214', 'DeepSeek', '2026-12-14', '$0.15/$0.6', 'high'],
+      ['google/gemini-4-hydrogen', 'Google', '2026-11-12', '$1.5/$7.5', 'medium'],
+      ['meta/muse-spark-1.3', 'Meta', '2026-09-02', '$1.25/$4.25', 'medium'],
+    ])('shows %s as a reference-capable SVG code model with its standard rate', (id, provider, releaseDate, rate, effort) => {
+      const option = svgModelToBrowserOption(svgModel(id));
+      expect(option).toMatchObject({ provider, releaseDate, family: 'SVG code', costLabel: `${rate} per 1M` });
+      expect(option.badges).toContainEqual({ label: 'image input' });
+      expect(option.costDescription).toContain(`Reasons by default (${effort} effort)`);
+    });
+
+    it('moves the Astra recommendation while keeping 6.2 selectable', () => {
+      const star = { label: 'recommended', tone: 'accent' };
+      expect(svgModelToBrowserOption(svgModel('openai/gpt-6.3-astra')).badges).toContainEqual(star);
+      expect(svgModelToBrowserOption(svgModel('openai/gpt-6.2-astra')).badges).not.toContainEqual(star);
+    });
+
+    it('qualifies the DeepSeek estimate with peak and provider pricing', () => {
+      const option = svgModelToBrowserOption(svgModel('deepseek/deepseek-v4.1-flash-1214'));
+      expect(option.costDescription).toContain('≈ $0.00255 per SVG');
+      expect(option.costDescription).toMatch(/double during peak hours.*providers/);
     });
   });
 

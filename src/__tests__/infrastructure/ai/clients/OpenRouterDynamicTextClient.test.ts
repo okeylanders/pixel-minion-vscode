@@ -398,7 +398,11 @@ describe('OpenRouterDynamicTextClient', () => {
       expect(requestBody.max_tokens).toBe(8000);
     });
 
-    it.each(['openai/gpt-6.2-astra', 'openai/gpt-6.2-sol', 'openai/gpt-6.2-astra:nitro'])(
+    it.each([
+      'openai/gpt-6.2-astra', 'openai/gpt-6.2-sol', 'openai/gpt-6.2-astra:nitro',
+      'openai/gpt-6.2-astra-pro', 'openai/gpt-6.2-sol-pro:floor',
+      'openai/gpt-6.3-astra', 'openai/gpt-6.3-astra:nitro', 'OpenAI/GPT-6.3-Astra-20261211:floor',
+    ])(
       'omits temperature while preserving the model and SVG output budget for %s', async model => {
         await client.createCompletion(testMessages, { model, temperature: 0.9, maxTokens: 32_000 });
 
@@ -407,6 +411,13 @@ describe('OpenRouterDynamicTextClient', () => {
         expect(requestBody).not.toHaveProperty('temperature');
       },
     );
+
+    it('keeps the requested temperature for other SVG models', async () => {
+      const model = 'google/gemini-4-hydrogen';
+      await client.createCompletion(testMessages, { model, temperature: 0.4 });
+
+      expect(JSON.parse(mockFetch.mock.calls[0][1].body)).toMatchObject({ model, temperature: 0.4 });
+    });
 
     it('should include usage tracking in request', async () => {
       await client.createCompletion(testMessages);

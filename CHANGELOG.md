@@ -8,6 +8,14 @@ For detailed technical documentation, see [docs/CHANGELOG-DETAILED.md](docs/CHAN
 
 ## [Unreleased]
 
+### Added
+
+- Generate and refine editable SVG with GPT-6.3 Astra, DeepSeek V4.1 Flash 1214, Gemini 4 Hydrogen, or Muse Spark 1.3. All four accept image references. GPT-6.3 Astra is now recommended and GPT-6.2 Astra remains available.
+
+### Changed
+
+- Saved Nano Banana 2 Preview and Nano Banana Pro Preview selections move to their stable equivalents ahead of the December 28 retirement. To continue work from a preview Conversation, start a new thread from its last image. The Image and SVG defaults stay the same.
+
 ## [1.6.0] - 2026-12-09
 
 ### Added

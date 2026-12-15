@@ -8,6 +8,13 @@ import { TextClient, TextMessage, TextCompletionOptions, TextCompletionResult } 
 import { SecretStorageService } from '@secrets';
 import { LoggingService } from '@logging';
 
+// OpenRouter does not list temperature for these models, including dated and routed variants.
+const MODELS_WITHOUT_TEMPERATURE = new Set([
+  'openai/gpt-6.2-astra', 'openai/gpt-6.2-astra-pro',
+  'openai/gpt-6.2-sol', 'openai/gpt-6.2-sol-pro',
+  'openai/gpt-6.3-astra',
+]);
+
 export class OpenRouterDynamicTextClient implements TextClient {
   private readonly baseUrl = 'https://openrouter.ai/api/v1';
   private currentModel: string;
@@ -49,8 +56,8 @@ export class OpenRouterDynamicTextClient implements TextClient {
 
     // Use passed model if provided, otherwise fall back to this.currentModel
     const modelToUse = options?.model ?? this.currentModel;
-    // OpenAI's GPT-6.2 chat contract omits temperature, including on routed variants.
-    const acceptsTemperature = !/^openai\/gpt-6\.2-(?:astra|sol)(?:-pro)?(?:-\d{8})?$/i.test(modelToUse.split(':')[0]);
+    const baseModel = modelToUse.split(':')[0].toLowerCase().replace(/-\d{8}$/, '');
+    const acceptsTemperature = !MODELS_WITHOUT_TEMPERATURE.has(baseModel);
 
     this.logger.debug('Calling OpenRouter text completion', {
       model: modelToUse,

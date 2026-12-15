@@ -35,6 +35,7 @@
  */
 import { OPENROUTER_SVG_MODELS } from '../models/SVGModels';
 import { OPENROUTER_IMAGE_MODELS } from '../models/ImageModels';
+import { RETIRED_MODEL_REPLACEMENTS } from '../models/RetiredModels';
 import type { SvgModelDefinition } from '../types/providers';
 
 /** The model an id names: lower-cased, without its `:variant`. */
@@ -65,7 +66,8 @@ export function svgModelSupportsRefinement(modelId: string): boolean {
 export function svgModelRefusal(modelId: string): string | null {
   const key = modelKey(modelId);
   if (CATALOG_KIND.has(key) || isNativeVectorSvgModel(modelId)) return null;
-  if (RASTER_IMAGE_KEYS.has(key) || key.startsWith('recraft/')) {
+  // A retired alias may still accept billable requests until its expiry date.
+  if (RASTER_IMAGE_KEYS.has(RETIRED_MODEL_REPLACEMENTS[key] ?? key) || key.startsWith('recraft/')) {
     return `${modelId} makes raster images, not SVG. Use it on the Image tab, or choose a vector (-vector) or text model for SVG.`;
   }
   return null;

@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### December 15 model refresh
+
+- Added four image-capable SVG code models. [OpenRouter's model feed](https://openrouter.ai/api/v1/models) supplied release dates and reasoning defaults. The standard first-party input and output rates per million tokens were [GPT-6.3 Astra](https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints) $8/$40, [DeepSeek V4.1 Flash 1214](https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints) $0.15/$0.60, [Gemini 4 Hydrogen](https://openrouter.ai/api/v1/models/google/gemini-4-hydrogen/endpoints) $1.50/$7.50 and [Muse Spark 1.3](https://openrouter.ai/api/v1/models/meta/muse-spark-1.3/endpoints) $1.25/$4.25. The picker explains DeepSeek’s peak rates and provider variation.
+- Moved the Astra recommendation from 6.2 to 6.3. The SVG client omits unsupported `temperature` for GPT-6.3 Astra, including routed variants, and keeps the 32,000-token output budget.
+- Retired [Gemini 3.1 Flash Image Preview](https://openrouter.ai/google/gemini-3.1-flash-image-preview) and [Gemini 3 Pro Image Preview](https://openrouter.ai/google/gemini-3-pro-image-preview) ahead of their December 28, 2026 expiry. Settings migrate to the matching stable IDs. Existing threads keep their original model. The SVG guard still rejects retired raster IDs and variants.
+- Both stable models already have verified Conversation and Single Shot routes. No new image routes or default changes. Checks used public metadata and mocked requests without paid inference.
+
 ## [1.6.0] - 2026-12-09
 
 ### Model catalog audit (2026-12-09)

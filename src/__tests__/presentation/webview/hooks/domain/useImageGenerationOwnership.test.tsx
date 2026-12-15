@@ -25,7 +25,7 @@ jest.mock('../../../../../presentation/webview/hooks/useVSCodeApi', () => ({
   useVSCodeApi: () => ({ postMessage: mockPost }),
 }));
 
-const model = 'google/gemini-3.1-flash-image-preview';
+const model = 'google/gemini-3.1-flash-image';
 const svg = '<svg viewBox="0 0 10 10"><circle r="4"/></svg>';
 const image: GeneratedImage = {
   id: 'img-existing-1-0', data: 'data:image/png;base64,QUJD', mimeType: 'image/png',

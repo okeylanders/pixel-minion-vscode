@@ -35,9 +35,7 @@ describe('conversational routes', () => {
     expect(conversational.map(model => model.id).sort()).toEqual([
       'google/gemini-2.5-flash-image',
       'google/gemini-3-pro-image',
-      'google/gemini-3-pro-image-preview',
       'google/gemini-3.1-flash-image',
-      'google/gemini-3.1-flash-image-preview',
       'google/gemini-3.1-flash-lite-image',
       'google/gemini-nano-banana-2.1',
       'google/gemini-nano-banana-3',
@@ -53,6 +51,14 @@ describe('conversational routes', () => {
       expect(record?.endpoints.length).toBeGreaterThan(0);
     }
   });
+
+  it.each(['google/gemini-3.1-flash-image', 'google/gemini-3-pro-image'])(
+    'keeps both modes on %s and removes its expiring preview from Conversation', stable => {
+      expect(imageRouteCapabilities(stable, 'conversation')?.transport).toBe('chat-completions');
+      expect(imageRouteCapabilities(stable, 'edit')?.transport).toBe('images');
+      expect(imageRouteCapabilities(`${stable}-preview`, 'conversation')).toBeUndefined();
+    },
+  );
 
   it('offers Muse only in Single Shot: OpenRouter rejects it on chat but now lists an Image API endpoint', () => {
     expect(probe['meta/muse-image']).toBe('image-api-only');

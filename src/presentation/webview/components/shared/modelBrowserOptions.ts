@@ -5,7 +5,7 @@
  * Shared with Frame: the provider/family/label helpers, the unit-aware image
  * pricing labels and `modelDefinitionToBrowserOption`. Pixel deltas:
  *   - `PROVIDER_LABELS` keeps Frame's image/text providers (not its video
- *     ones) and adds `krea`, `minimax`, `qwen`.
+ *     ones) and adds `deepseek`, `krea`, `minimax`, `qwen`.
  *   - Metadata narratives say "image" where Frame's say "frame".
  *   - Metadata may carry `retiresOn` (OpenRouter `expiration_date`), shown as
  *     a warn badge. Frame has no expiring image model yet; upstream with one.
@@ -30,6 +30,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   anthropic: 'Anthropic',
   'black-forest-labs': 'Black Forest Labs',
   'bytedance-seed': 'ByteDance Seed',
+  deepseek: 'DeepSeek',
   google: 'Google',
   inclusionai: 'inclusionAI',
   krea: 'Krea',
@@ -90,9 +91,7 @@ const IMAGE_MODEL_METADATA: Record<string, ModelMetadata> = {
   'bytedance-seed/seedream-5-0-pro': { releaseDate: '2026-08-12', narrative: 'Precise, natural-looking ByteDance generation and editing for commercial visual work, with up to 14 references.' },
   'x-ai/grok-imagine-image-2.0': { releaseDate: '2026-08-11', narrative: 'xAI’s current image model for prompt-driven generation and reference-based edits; it replaces Grok Imagine Image Quality.' },
   'google/gemini-3.1-flash-image': { releaseDate: '2026-06-18', narrative: 'Default-quality Nano Banana 2: strong prompt following and editing for polished images without jumping to the Pro price tier.' },
-  'google/gemini-3.1-flash-image-preview': { releaseDate: '2026-02-26', narrative: 'Preview build of Nano Banana 2, retained for compatibility with projects tuned against the earlier model.' },
   'google/gemini-3-pro-image': { releaseDate: '2026-06-18', narrative: "Google's premium image model for high-fidelity edits, difficult prompt adherence, and final-quality work." },
-  'google/gemini-3-pro-image-preview': { releaseDate: '2025-11-20', narrative: 'Preview-era Nano Banana Pro, useful for older projects whose look was tuned against the preview.' },
   'google/gemini-3.1-flash-lite-image': { releaseDate: '2026-06-30', narrative: 'Fastest Nano Banana 2 lane for high-volume iteration, rough comps, and inexpensive visual exploration.' },
   'google/gemini-2.5-flash-image': { releaseDate: '2025-10-07', narrative: 'The earlier Nano Banana workhorse, retained for its familiar Flash-image behavior and modest price.' },
   'openai/gpt-5.4-image-2': { releaseDate: '2026-04-21', narrative: "OpenAI's higher-end image path for complex instruction following and text-aware visual edits." },
@@ -125,7 +124,11 @@ const SVG_MODEL_METADATA: Record<string, ModelMetadata> = {
   'google/gemini-4-carbon': { releaseDate: '2026-11-10', narrative: 'Frontier Gemini 4 model for coding and complex reasoning; first on Design Arena’s SVG leaderboard in OpenRouter’s 2026-12-09 feed.' },
   'anthropic/claude-haiku-5.5': { releaseDate: '2026-10-07', narrative: 'Small, fast Claude for very cheap SVG drafts and quick iterations.' },
   'openai/gpt-6.1-sol': { releaseDate: '2026-09-29', narrative: "OpenAI's Sol tier, below Astra, for complex SVG geometry, detailed creative direction, and reliable code structure." },
-  'openai/gpt-6.2-astra': { releaseDate: '2026-11-17', narrative: 'OpenAI’s flagship coding and vision model for detailed SVG compositions and reference-guided refinement.' },
+  'openai/gpt-6.3-astra': { releaseDate: '2026-12-11', narrative: 'OpenAI’s latest Astra for detailed SVG compositions and refining artwork from image references.' },
+  'openai/gpt-6.2-astra': { releaseDate: '2026-11-17', narrative: 'Previous Astra generation for continuing SVG projects started with GPT-6.2.' },
+  'deepseek/deepseek-v4.1-flash-1214': { releaseDate: '2026-12-14', narrative: 'Low-cost code model for drafting SVG from text or an image reference.' },
+  'google/gemini-4-hydrogen': { releaseDate: '2026-11-12', narrative: 'A lower-cost Gemini 4 option for turning sketches and written instructions into editable SVG.' },
+  'meta/muse-spark-1.3': { releaseDate: '2026-09-02', narrative: 'Meta’s vision and coding model for generating SVG and refining it over several turns.' },
   'openai/gpt-6.2-sol': { releaseDate: '2026-11-17', narrative: 'OpenAI’s lower-cost GPT-6.2 model for editable SVG generation and refinement.' },
   'anthropic/claude-sonnet-5.5': { releaseDate: '2026-09-28', narrative: 'Mid-price Claude for well-structured SVG markup and steady multi-turn refinement.' },
   'anthropic/claude-opus-5.5': { releaseDate: '2026-09-22', narrative: 'Premium Claude model for complex, carefully structured SVG markup and difficult visual instructions.' },
@@ -282,14 +285,14 @@ function reasonsByDefault(model: CodeSvgModelDefinition): boolean {
 }
 
 function codeSvgCostDescription(model: CodeSvgModelDefinition): string {
-  const { inputPer1M, outputPer1M } = model.textPricing;
+  const { inputPer1M, outputPer1M, note } = model.textPricing;
   const estimate = (inputPer1M * SVG_CODE_INPUT_TOKENS + outputPer1M * SVG_CODE_OUTPUT_TOKENS) / 1_000_000;
   // The pill already shows the native per-1M rates; this line adds the comparison.
   const assumption = `≈ ${formatUsd(estimate)} per SVG at about 1k input and 4k output tokens.`;
   const caveat = reasonsByDefault(model)
     ? `Reasons by default (${model.reasoning?.defaultEffort} effort); reasoning tokens bill as output, so expect more.`
     : 'Longer or more detailed SVGs cost more.';
-  return `${assumption} ${caveat}`;
+  return [assumption, note, caveat].filter(Boolean).join(' ');
 }
 
 export function svgModelToBrowserOption(model: SvgModelDefinition): ModelBrowserOption {
