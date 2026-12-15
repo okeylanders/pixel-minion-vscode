@@ -37,15 +37,13 @@
 
 ---
 
-## 🎉 What's New in v1.6.0
+## 🎉 What's New in v1.7.0
 
-> **Nano Banana 3** — Google's newest image model, in Conversation and Single Shot.
+> **Four new SVG models** — Generate editable SVG from text or an image reference with GPT-6.3 Astra, DeepSeek V4.1 Flash 1214, Gemini 4 Hydrogen, or Muse Spark 1.3. Refine the result in the same thread.
 >
-> **More Single Shot models** — FLUX 3.1 Image (up to 4K), MAI-Image 2.7, Recraft V4.1 Flash V2, Meta Muse Image, and MiniMax H3 Image with up to 16 reference images. Many existing models gain aspect ratios and reference slots.
+> **GPT-6.3 Astra** now carries the recommendation. GPT-6.2 Astra remains available. Both the Image and SVG defaults stay the same.
 >
-> **SVG** — Gemini 4 Carbon, ranked first for SVG on Design Arena, joins the recommended code models.
->
-> **Retired models** — Models OpenRouter no longer serves (GPT Image 1 / 1 Mini, GPT-5 Image Mini, MAI-Image 2.5 / 2.5 Pro) and GPT-5 Image, which retires on December 11, are removed, and a saved selection moves to its successor.
+> **Nano Banana preview retirement** — Saved Nano Banana 2 Preview and Nano Banana Pro Preview selections move to their stable counterparts. To keep working on an existing preview Conversation, start a new thread from its last image.
 >
 > **📋 Full Changelog** - See [CHANGELOG.md](CHANGELOG.md) for complete release notes.
 

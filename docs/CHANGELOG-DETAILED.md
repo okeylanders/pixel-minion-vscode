@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-15
+
 ### December 15 model refresh
 
 - Added four image-capable SVG code models. [OpenRouter's model feed](https://openrouter.ai/api/v1/models) supplied release dates and reasoning defaults. The standard first-party input and output rates per million tokens were [GPT-6.3 Astra](https://openrouter.ai/api/v1/models/openai/gpt-6.3-astra/endpoints) $8/$40, [DeepSeek V4.1 Flash 1214](https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints) $0.15/$0.60, [Gemini 4 Hydrogen](https://openrouter.ai/api/v1/models/google/gemini-4-hydrogen/endpoints) $1.50/$7.50 and [Muse Spark 1.3](https://openrouter.ai/api/v1/models/meta/muse-spark-1.3/endpoints) $1.25/$4.25. The picker explains DeepSeek’s peak rates and provider variation.

@@ -8,6 +8,8 @@ For detailed technical documentation, see [docs/CHANGELOG-DETAILED.md](docs/CHAN
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-15
+
 ### Added
 
 - Generate and refine editable SVG with GPT-6.3 Astra, DeepSeek V4.1 Flash 1214, Gemini 4 Hydrogen, or Muse Spark 1.3. All four accept image references. GPT-6.3 Astra is now recommended and GPT-6.2 Astra remains available.
